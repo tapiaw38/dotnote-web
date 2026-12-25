@@ -28,6 +28,14 @@ Dotnote has to be running while the agent works.
 
 When an agent proposes something, the sidebar shows it. Open it to compare the text before and after, then accept or reject it.
 
+## See what changed
+
+When an agent edits a note, or you accept its proposal, the editor shows what it did. Added lines are highlighted in green. Removed lines stay for a moment in red, then disappear, and the colours fade.
+
+If a change is outside the view, it waits for you: a small button says how many there are and takes you to the next one without moving your cursor. Opening a note with pending changes goes straight to the first.
+
+This needs Dotnote 0.2.0 or later and shows in the Edit and Split views. Changes that arrive through [folder sync](/docs/folder-sync) aren’t highlighted, and pending highlights are cleared when you close Dotnote.
+
 ## What an agent can do
 
 | Tool | What it does |
