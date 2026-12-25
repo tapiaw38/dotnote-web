@@ -1,0 +1,43 @@
+export const repository = 'https://github.com/tapiaw38/dotnote'
+
+export type DocPage = { slug: string; title: string; summary: string }
+export type DocGroup = { title: string; pages: DocPage[] }
+
+export const docGroups: DocGroup[] = [
+  {
+    title: 'Start',
+    pages: [
+      { slug: 'install', title: 'Install', summary: 'Build Dotnote from source on Linux and add it to your launcher.' },
+      { slug: 'organize', title: 'Organize notes', summary: 'Notebooks, statuses, tags, pins, revisions and Trash.' },
+      { slug: 'shortcuts', title: 'Keyboard shortcuts', summary: 'The default keys and how to change them.' },
+    ],
+  },
+  {
+    title: 'Write',
+    pages: [
+      { slug: 'editor', title: 'Editor', summary: 'Views, the slash menu, tables, math, diagrams and Vim mode.' },
+      { slug: 'links', title: 'Links between notes', summary: 'Point to a note, one of its headings or a range of lines.' },
+      { slug: 'search', title: 'Search', summary: 'Filter by tag, status, notebook and title, or jump with Quick Open.' },
+      { slug: 'capture', title: 'Quick capture', summary: 'Write a note from anywhere on your desktop.' },
+    ],
+  },
+  {
+    title: 'Connect',
+    pages: [
+      { slug: 'folder-sync', title: 'Folder sync', summary: 'Keep a notebook and a folder of Markdown files the same.' },
+      { slug: 'agents', title: 'Agents over MCP', summary: 'Let Claude Code, Codex and others read notes and propose changes.' },
+      { slug: 'openspec', title: 'Work with OpenSpec', summary: 'Read and edit a change in Dotnote while your agent works on it.' },
+      { slug: 'ai', title: 'AI in the editor', summary: 'Optional rewriting and suggestions with your own key.' },
+      { slug: 'http-api', title: 'Local HTTP API', summary: 'Script your notes from this computer.' },
+    ],
+  },
+  {
+    title: 'Keep',
+    pages: [
+      { slug: 'export', title: 'Import, export and publish', summary: 'Markdown, HTML, PDF and GitHub Gists.' },
+      { slug: 'data', title: 'Your data and backups', summary: 'Where notes live, how backups work and how to recover.' },
+    ],
+  },
+]
+
+export const docPages = docGroups.flatMap((group) => group.pages)
