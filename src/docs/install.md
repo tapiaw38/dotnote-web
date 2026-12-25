@@ -1,16 +1,18 @@
 # Install
 
-Dotnote is built from source for now. There are no packaged downloads yet, but one script checks your system, builds the app and adds it to your launcher.
+Build Dotnote from source on Linux and add it to your launcher. One script checks your system, builds the app and installs it.
 
 ## What you need
 
 - Linux with Wayland or X11
 - Go 1.26
 - Node.js and npm
-- GTK 3 and WebKitGTK 4.1, including their development packages
+- GTK 3 and WebKitGTK 4.1, with their development packages
 - The Wails command line tool
 
-Install Wails with Go, and make sure Go’s `bin` folder is on your `PATH`:
+## Install Wails
+
+Install Wails with Go, then add Go’s `bin` folder to your `PATH`.
 
 ```sh
 go install github.com/wailsapp/wails/v2/cmd/wails@v2.15.0
@@ -26,7 +28,7 @@ cd dotnote
 ./install.sh
 ```
 
-`--check` only tells you what is missing. The second command installs for your user, without `sudo`: the program goes to `~/.local/bin` and the icon and launcher entry to `~/.local/share`.
+`--check` only reports what is missing. The second command installs to `~/.local`, so it needs no `sudo`.
 
 Then open Dotnote from your launcher, or run:
 

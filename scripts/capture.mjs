@@ -92,14 +92,12 @@ const install = ({ library, html, view, theme, proposal, agents }) => {
 
 const scenes = [
   { name: 'edit', view: 'edit' },
-  { name: 'split', view: 'split' },
-  { name: 'preview', view: 'preview' },
 ]
 
 try {
   for (const theme of ['light', 'dark']) {
     for (const scene of scenes) {
-      const page = await browser.newPage({ viewport: { width: 1360, height: 850 }, deviceScaleFactor: 2 })
+      const page = await browser.newPage({ viewport: { width: 1360, height: 765 }, deviceScaleFactor: 2 })
       page.on('pageerror', (error) => console.error(scene.name, error.message))
       await page.addInitScript(install, { library, html, theme, proposal, view: scene.view, agents: scene.agents === true })
       await page.goto(server.resolvedUrls.local[0])

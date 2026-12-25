@@ -42,12 +42,12 @@ for (const [width, theme] of [[1360, 'light'], [1360, 'dark'], [390, 'light']]) 
   await page.waitForTimeout(500)
   await seek(15500)
   await page.screenshot({ path: join(out, `home-${width}-${theme}.png`), fullPage: true })
-  for (const time of [2700, 7700, 8000, 10600, 11800, 12600, 14000, 17800]) {
+  for (const time of [7700, 10600, 14000]) {
     await seek(time)
-    await page.locator('.flow').screenshot({ path: join(out, `flow-${width}-${theme}-${time}.png`) })
-    for (const name of ['demo', 'spec', 'suggest']) await page.locator(`div.${name}`).screenshot({ path: join(out, `${name}-${width}-${theme}-${time}.png`) })
+    await page.locator('div.flow').screenshot({ path: join(out, `flow-${width}-${theme}-${time}.png`) })
+    for (const name of ['demo', 'suggest', 'live']) await page.locator(`div.${name}`).screenshot({ path: join(out, `${name}-${width}-${theme}-${time}.png`) })
   }
-  await page.goto(`${base}/docs/agents`)
+  await page.goto(`${base}/docs/openspec`)
   await page.screenshot({ path: join(out, `docs-${width}-${theme}.png`) })
   await page.close()
 }

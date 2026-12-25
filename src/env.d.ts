@@ -4,3 +4,5 @@ declare module '*.md' {
   const component: DefineComponent
   export default component
 }
+
+declare const __DOC_SECTIONS__: Record<string, { title: string; id: string }[]>

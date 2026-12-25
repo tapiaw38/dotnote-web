@@ -1,8 +1,14 @@
+<script setup>
+import SpecAnimation from '../components/SpecAnimation.vue'
+</script>
+
 # Work with OpenSpec
 
 An [OpenSpec](https://openspec.dev) change is a folder of Markdown: a proposal, a design, tasks and specs. Link that folder and you can read and edit the change in Dotnote while your agent works on the same files in the repository.
 
 There is no OpenSpec plugin to install. This uses [folder sync](/docs/folder-sync) and the [agent tools](/docs/agents).
+
+<SpecAnimation class="figure" />
 
 ## Before you start
 

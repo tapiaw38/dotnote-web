@@ -1,22 +1,20 @@
-.prose { max-width: 70ch; }
-.prose > div > :first-child, .prose > :first-child { margin-top: 0; }
-.prose h1 { font-size: clamp(2.1rem, 5vw, 2.9rem); font-weight: 750; letter-spacing: -.02em; }
-.prose h2 { position: relative; font-size: 1.55rem; margin: 2.6em 0 .6em; }
-.prose h3 { position: relative; font-size: 1.2rem; margin: 2em 0 .5em; }
-.prose .header-anchor { color: var(--mark); font-family: var(--mono); font-weight: 500; text-decoration: none; }
-.prose h2 .header-anchor::after { content: '#'; }
-.prose h3 .header-anchor::after { content: '##'; }
-.prose p, .prose ul, .prose ol { margin: 0 0 1.1em; }
-.prose h1 + p { font-size: 1.2rem; color: var(--ink-soft); margin-top: .8em; }
-.prose li { margin-bottom: .45em; }
-.prose li::marker { color: var(--violet); }
-.prose :not(pre) > code { background: var(--code); border: 1px solid var(--line); border-radius: 5px; padding: .08em .36em; overflow-wrap: anywhere; }
-.prose pre { background: var(--code); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; overflow-x: auto; line-height: 1.6; margin: 0 0 1.4em; }
-.prose blockquote { margin: 0 0 1.4em; padding: 14px 18px; background: var(--wash); border-radius: 10px; }
-.prose blockquote p:last-child { margin: 0; }
-.table-scroll { overflow-x: auto; margin: 0 0 1.5em; }
-.prose table { border-collapse: collapse; width: 100%; }
-.prose th { text-align: left; font-weight: 650; }
-.prose th, .prose td { padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose { font-size: 16px; line-height: 1.7; color: var(--ink-body); }
+.prose > h1 { font-size: clamp(36px, 6vw, 48px); line-height: 1.05; letter-spacing: -.025em; color: var(--ink); }
+.prose > h1 + p { margin-top: 18px; max-width: 52ch; font-size: 19px; }
+.prose > h2 { margin: 50px 0 14px; font-weight: 600; font-size: 26px; line-height: 1.25; color: var(--ink); }
+.prose > h3 { margin: 32px 0 10px; font-weight: 600; font-size: 20px; color: var(--ink); }
+.prose > p, .prose > ul, .prose > ol, .prose > pre, .prose > blockquote, .prose > .table-scroll { margin: 0 0 18px; }
+.prose > ul, .prose > ol { padding-left: 20px; }
+.prose li { margin-bottom: 6px; }
+.prose code { font-size: 14px; }
+.prose :not(pre) > code { padding: .1em .35em; border-radius: 5px; background: var(--wash); color: var(--ink); overflow-wrap: anywhere; }
+.prose > pre { padding: 18px 22px; font-size: 14px; line-height: 1.7; color: var(--ink); }
+.prose > blockquote { padding: 2px 0 2px 20px; border-left: 3px solid var(--violet); }
+.table-scroll { overflow-x: auto; }
+.prose table { width: 100%; border-collapse: collapse; }
+.prose th { text-align: left; font-weight: 500; font-size: 14px; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
+.prose th, .prose td { padding: 10px 24px 10px 0; vertical-align: top; }
+.prose td { border-bottom: 1px solid var(--line); }
 .prose td:first-child { white-space: nowrap; }
 @media (max-width: 560px) { .prose td:first-child { white-space: normal; } }
+.prose > .figure { margin: 32px 0 8px; }

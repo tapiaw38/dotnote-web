@@ -87,7 +87,7 @@ i { font-style: normal; }
 .steps li::before, .steps li::after { content: ''; position: absolute; inset: 0 0 auto; height: 4px; border-radius: 4px; background: var(--line); }
 .steps li::after { background: var(--violet); transform-origin: left; }
 .steps strong { display: block; font: 700 1.15rem var(--display); }
-.steps span { color: var(--ink-soft); }
+.steps span { display: block; font-size: 16px; line-height: 1.5; color: var(--ink-body); }
 
 .stage { position: relative; container-type: inline-size; display: grid; grid-template: 1fr 1fr / minmax(0, 1.75fr) minmax(0, 1fr); gap: 16px; }
 .window { position: relative; overflow: hidden; background: var(--a-paper); color: var(--a-ink); border: 1px solid var(--a-line); border-radius: 12px; font-size: .875rem; }
@@ -98,7 +98,7 @@ i { font-style: normal; }
 .side .head { margin-top: 10px; font-size: .8rem; }
 .side .current { background: var(--a-on); color: var(--a-ink); }
 .agent { margin-top: auto; }
-.side .badge { background: var(--a-accent); color: var(--a-accent-ink); font-weight: 650; }
+.side .badge { opacity: 0; background: var(--a-accent); color: var(--a-accent-ink); font-weight: 650; }
 .editor { padding: 18px 22px; }
 .title { font: 600 1.3rem var(--body); }
 .meta { display: flex; align-items: center; gap: 7px; margin: 6px 0 20px; color: var(--a-muted); }

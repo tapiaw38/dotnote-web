@@ -11,7 +11,7 @@ export const createApp = ViteSSG(App, {
   routes,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
-    if (to.hash) return { el: to.hash, top: 88 }
+    if (to.hash) return { el: to.hash, top: 24 }
     return to.path === from.path ? undefined : { top: 0 }
   },
 })

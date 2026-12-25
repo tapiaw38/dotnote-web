@@ -1,35 +1,29 @@
 <script setup lang="ts">
-import { useHead } from '@unhead/vue'
 import { docGroups } from '../data/site'
-useHead({
-  title: 'Documentation · Dotnote',
-  meta: [{ name: 'description', content: 'How to install Dotnote, write and organize notes, sync folders and connect agents.' }],
-})
 </script>
 
 <template>
-  <div>
+  <div class="prose">
     <h1>Documentation</h1>
-    <p class="lead">New here? <RouterLink to="/docs/install">Install Dotnote</RouterLink>, then read how to <RouterLink to="/docs/organize">organize notes</RouterLink>.</p>
-    <section v-for="group in docGroups" :key="group.title">
-      <h2>{{ group.title }}</h2>
-      <ul>
-        <li v-for="page in group.pages" :key="page.slug">
-          <RouterLink :to="`/docs/${page.slug}`">{{ page.title }}</RouterLink>
-          <span>{{ page.summary }}</span>
-        </li>
-      </ul>
-    </section>
+    <p>New to Dotnote? <RouterLink to="/docs/install">Install it</RouterLink>, then learn how to <RouterLink to="/docs/organize">organize your notes</RouterLink>.</p>
+    <template v-for="group in docGroups" :key="group.title">
+      <h2 :id="group.title.toLowerCase()">{{ group.title }}</h2>
+      <div class="pages">
+        <RouterLink v-for="page in group.pages" :key="page.slug" :to="`/docs/${page.slug}`">
+          <strong>{{ page.title }}</strong><span>{{ page.summary }}</span>
+        </RouterLink>
+      </div>
+    </template>
   </div>
 </template>
 
 <style scoped>
-h1 { font-size: clamp(2.1rem, 5vw, 2.9rem); letter-spacing: -.02em; }
-.lead { font-size: 1.2rem; color: var(--ink-soft); margin: 14px 0 0; }
-h2 { font-size: 1.35rem; margin: 44px 0 6px; }
-ul { list-style: none; margin: 0; padding: 0; }
-li { display: grid; grid-template-columns: 230px 1fr; gap: 4px 24px; padding: 13px 0; border-bottom: 1px solid var(--line); }
-li a { font-weight: 650; }
-li span { color: var(--ink-soft); }
-@media (max-width: 640px) { li { grid-template-columns: 1fr; } }
+.pages { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.pages a { display: block; padding: 14px 20px; text-decoration: none; }
+.pages a + a { border-top: 1px solid var(--line); }
+.pages a:hover { background: var(--wash); }
+.pages a:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+.pages a:focus-visible { outline-offset: -3px; }
+strong { display: block; font-weight: 650; color: var(--violet); }
+span { color: var(--ink-body); }
 </style>
