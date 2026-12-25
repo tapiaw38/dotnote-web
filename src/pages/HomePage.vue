@@ -2,6 +2,7 @@
 import { useHead } from '@unhead/vue'
 import { ref } from 'vue'
 import FlowAnimation from '../components/FlowAnimation.vue'
+import LogoParticles from '../components/LogoParticles.vue'
 import LiveSync from '../components/LiveSync.vue'
 import PaletteAnimation from '../components/PaletteAnimation.vue'
 import SiteFooter from '../components/SiteFooter.vue'
@@ -25,7 +26,10 @@ const view = ref(views[0].id)
   <section class="hero">
     <div class="tint backdrop" aria-hidden="true"></div>
     <div class="wrap">
-      <h1>Your notes stay as plain Markdown on your computer</h1>
+      <div class="opening">
+        <h1>Your notes stay as plain Markdown on your computer</h1>
+        <LogoParticles class="mark" />
+      </div>
       <div class="intro">
         <p>Dotnote is a notes app for Linux and Windows. Write in a quick editor, link a notebook to a folder, and review any change an agent proposes before it lands.</p>
         <div class="actions">
@@ -138,11 +142,13 @@ const view = ref(views[0].id)
 </template>
 
 <style scoped>
-.hero { position: relative; margin-top: -84px; padding-top: calc(84px + clamp(36px, 5.5vw, 76px)); }
+.hero { position: relative; overflow-x: clip; margin-top: -84px; padding-top: calc(84px + clamp(36px, 5.5vw, 76px)); }
 .backdrop { position: absolute; inset: 0 0 clamp(90px, 17vw, 250px); z-index: -1; }
 .backdrop::before { mask-image: linear-gradient(100deg, transparent 30%, #000 75%); }
-h1 { max-width: 15ch; font-size: clamp(42px, 7.2vw, 88px); font-weight: 760; letter-spacing: -.038em; line-height: .98; }
-.intro { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: end; margin-top: clamp(24px, 3vw, 38px); }
+.opening { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 24vw, 350px); gap: clamp(24px, 3vw, 40px); align-items: center; }
+.mark { width: 100%; aspect-ratio: 1; margin-block: -40px; }
+h1 { position: relative; z-index: 1; max-width: 15ch; font-size: clamp(42px, 7.2vw, 88px); font-weight: 760; letter-spacing: -.038em; line-height: .98; }
+.intro { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: end; margin-top: clamp(24px, 3vw, 38px); }
 .intro p { max-width: 50ch; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--ink-body); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
 .actions a:not(.button) { font-weight: 600; }
@@ -189,6 +195,8 @@ td:first-child { font-weight: 650; color: var(--ink); }
 .install pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 22px 24px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 18px 44px -10px rgb(var(--shade) / .24); }
 
 @media (max-width: 900px) {
+  .opening { grid-template-columns: minmax(0, 1fr); }
+  .mark { display: none; }
   .head, .pair, .intro, .install .wrap { grid-template-columns: minmax(0, 1fr); }
   .pair { grid-template-rows: none; }
   .half + .half { margin-top: 88px; }
