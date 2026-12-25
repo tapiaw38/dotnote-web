@@ -9,6 +9,7 @@ import './styles/prose.css'
 
 export const createApp = ViteSSG(App, {
   routes,
+  base: import.meta.env.BASE_URL,
   scrollBehavior(to, from, saved) {
     if (saved) return saved
     if (to.hash) return { el: to.hash, top: 24 }

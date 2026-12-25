@@ -6,6 +6,8 @@ You write plain Markdown, coloured as you type. Switch between Edit, Split and P
 
 Type `/` on a line to insert headings, lists, tasks, code blocks, tables, images, alerts or links without remembering their syntax.
 
+Suggestions for `/`, `[[`, alerts and emoji come back when you erase back to text that matches, for example after a typo. If you closed the menu with `Esc`, erasing doesn’t reopen it.
+
 ## Tables
 
 In a table, `Tab` moves to the next cell and `Enter` to the next row. `Enter` on an empty last row leaves the table. A small toolbar adds and removes rows and columns.
@@ -48,3 +50,7 @@ Turn it on in Preferences. It shares the system clipboard if you want, supports 
 ## Focus
 
 `Ctrl+Shift+D` hides everything except the note. Distraction free goes further and hides the controls as well; press `Esc` to come back.
+
+## Notices
+
+Messages from Dotnote are coloured by kind: success, information, warning or error. Success and information messages close by themselves. Warnings stay until you dismiss them.

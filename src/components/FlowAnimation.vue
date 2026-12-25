@@ -155,6 +155,10 @@ i { font-style: normal; }
   .editor { padding: 16px; }
   .diff { grid-template-columns: 1fr; gap: 6px; }
 }
+@media (max-width: 420px) {
+  .ask .txt { white-space: pre-wrap; }
+  .ask .caret { display: none; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .flow:has(.pause input:checked) *,

@@ -78,6 +78,13 @@ i { font-style: normal; }
   .count { margin-left: 6px; font-size: .7rem; }
   .log p { flex-direction: column; }
 }
+@media (max-width: 360px) {
+  .columns { grid-template-columns: minmax(0, 1fr) 36px minmax(0, 1fr); padding-inline: 10px; }
+  .note, .name:nth-of-type(3) { padding-left: 6px; }
+  .state { justify-content: center; font-size: .68rem; }
+  .state span { padding-inline: 6px; }
+  .path { flex-wrap: wrap; padding-inline: 10px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .spec:has(.pause input:checked) * { animation-play-state: paused !important; }

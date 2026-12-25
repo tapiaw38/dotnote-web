@@ -1,10 +1,15 @@
 # Your data and backups
 
-Everything is in one folder on your computer, `~/.config/Dotnote`, or the equivalent if you set `XDG_CONFIG_HOME`. There is no account and no Dotnote server.
+Everything is in one folder on your computer. There is no account and no Dotnote server.
+
+| System | Folder |
+| --- | --- |
+| Linux | `~/.config/Dotnote`, or `Dotnote` inside `XDG_CONFIG_HOME` if you set it |
+| Windows | `%AppData%\Dotnote` |
 
 ## What’s in it
 
-Notes, notebooks, tags, revisions and Trash live in `library.sqlite`, a regular SQLite database. Settings are JSON files next to it. Keys and tokens are kept in the system keyring instead.
+Notes, notebooks, tags, revisions and Trash live in `library.sqlite`, a regular SQLite database. Settings are JSON files next to it. Keys and tokens are kept in the system keyring instead, which on Windows is Credential Manager.
 
 ## When something leaves your computer
 

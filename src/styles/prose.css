@@ -15,6 +15,11 @@
 .prose th { text-align: left; font-weight: 500; font-size: 14px; color: var(--ink-soft); border-bottom: 1px solid var(--ink); }
 .prose th, .prose td { padding: 10px 24px 10px 0; vertical-align: top; }
 .prose td { border-bottom: 1px solid var(--line); }
+.prose th code, .prose td code { overflow-wrap: normal; }
 .prose td:first-child { white-space: nowrap; }
-@media (max-width: 560px) { .prose td:first-child { white-space: normal; } }
+@media (max-width: 800px) { .prose td:first-child { white-space: normal; } }
+@media (max-width: 360px) {
+  .prose th, .prose td { padding-right: 12px; }
+  .prose td code { font-size: 12px; }
+}
 .prose > .figure { margin: 32px 0 8px; }

@@ -19,3 +19,7 @@ If the folder comes back to the same place, sync resumes by itself. If it moved,
 ## If one file goes missing
 
 The note stays, and the file is not created again behind your back. The note offers two choices: **Recreate file** or **Stop syncing this note**.
+
+## On Windows
+
+Windows ignores case in file names, so two spellings that differ only in case are the same file. Names Windows reserves, such as `CON`, get a `_` prefix in synced folders.

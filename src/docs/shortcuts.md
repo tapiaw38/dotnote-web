@@ -1,6 +1,6 @@
 # Keyboard shortcuts
 
-These are the defaults. Change them in Preferences → Keybindings.
+These are the defaults on Linux and Windows. Change them in Preferences → Keybindings.
 
 | Shortcut | What it does |
 | --- | --- |

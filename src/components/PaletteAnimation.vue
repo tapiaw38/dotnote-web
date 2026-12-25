@@ -29,7 +29,7 @@ p { margin: 0; }
 .palette { padding: 20px; background: var(--a-paper); color: var(--a-ink); border: 1px solid var(--a-line); border-radius: 14px; box-shadow: 0 18px 40px rgb(var(--shade) / .14); }
 .heading { font-weight: 700; font-size: 1.15rem; }
 .field { position: relative; height: 44px; margin: 14px 0 6px; padding: 0 12px; border: 2px solid var(--a-ring); border-radius: 7px; background: var(--a-surface); line-height: 40px; overflow: hidden; white-space: nowrap; }
-.placeholder { position: absolute; color: var(--a-muted); opacity: 0; }
+.placeholder { position: absolute; max-width: calc(100% - 24px); overflow: hidden; text-overflow: ellipsis; color: var(--a-muted); opacity: 0; }
 .typed { position: relative; display: inline-block; }
 .txt { display: inline-block; }
 .caret { position: absolute; inset: 9px -2px 9px 0; border-right: 2px solid var(--violet); }

@@ -7,7 +7,7 @@ export const docGroups: DocGroup[] = [
   {
     title: 'Start',
     pages: [
-      { slug: 'install', title: 'Install', summary: 'Build Dotnote from source on Linux and add it to your launcher.' },
+      { slug: 'install', title: 'Install', summary: 'Install Dotnote on Linux or Windows with one command.' },
       { slug: 'organize', title: 'Organize notes', summary: 'Notebooks, statuses, tags, pins, revisions and Trash.' },
       { slug: 'shortcuts', title: 'Keyboard shortcuts', summary: 'The default keys and how to change them.' },
     ],

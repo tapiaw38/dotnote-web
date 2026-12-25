@@ -14,6 +14,8 @@ Import a single `.md` file or a whole folder, including its subfolders. The orig
 | HTML | A page for a note, or one per note in a notebook |
 | PDF | One note, in A4 or Letter |
 
+On Windows, PDF export needs Microsoft Edge.
+
 ## Publish to a Gist
 
 Publish a note as a GitHub Gist to share it with a link. Connect your GitHub token first in Preferences → Publishing; it’s stored in the system keyring.

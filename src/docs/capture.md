@@ -10,9 +10,11 @@ dotnote --quick-note
 
 ## Use a system-wide shortcut
 
-Set one in Preferences → Keybindings → System-wide shortcuts. This needs a desktop that supports the GlobalShortcuts portal.
+Set one in Preferences → Keybindings → System-wide shortcuts.
 
-If yours doesn’t, bind these commands in your desktop or window manager settings instead:
+On Windows, Dotnote registers the shortcuts itself. It proposes `<Ctrl><Alt>n` for a quick note and `<Ctrl><Alt>d` to show or hide the window; press **Register shortcuts** to turn them on, and again after restarting Dotnote.
+
+On Linux this needs a desktop that supports the GlobalShortcuts portal. If yours doesn’t, bind these commands in your desktop or window manager settings instead:
 
 ```sh
 dotnote --quick-note

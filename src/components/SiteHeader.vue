@@ -40,4 +40,10 @@ nav a:hover { text-decoration: underline; text-decoration-thickness: 2px; }
 button { display: grid; place-items: center; width: 44px; height: 44px; margin-right: -12px; border: 0; background: none; color: inherit; cursor: pointer; }
 button:hover { color: var(--violet); }
 @media (max-width: 420px) { .wide { display: none; } }
+@media (max-width: 360px) {
+  .brand { gap: 8px; font-size: 20px; }
+  .brand img { width: 28px; height: 28px; }
+  nav { gap: 0; }
+  nav a { padding-inline: 6px; }
+}
 </style>

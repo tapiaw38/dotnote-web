@@ -6,13 +6,13 @@ import LiveSync from '../components/LiveSync.vue'
 import PaletteAnimation from '../components/PaletteAnimation.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SuggestAnimation from '../components/SuggestAnimation.vue'
-import { repository } from '../data/site'
 
 useHead({
-  title: 'Dotnote · Markdown notes for Linux',
-  meta: [{ name: 'description', content: 'A Markdown notes app for Linux that keeps your notes on your computer, syncs with folders and lets agents propose changes you approve.' }],
+  title: 'Dotnote · Markdown notes for Linux and Windows',
+  meta: [{ name: 'description', content: 'A Markdown notes app for Linux and Windows that keeps your notes on your computer, syncs with folders and lets agents propose changes you approve.' }],
 })
 
+const shots = `${import.meta.env.BASE_URL}shots/`
 const views = [
   { id: 'edit', label: 'Edit', alt: 'Dotnote with the notebook sidebar, the note list and a Markdown note open in the editor.' },
   { id: 'split', label: 'Split', alt: 'The same note in split view, with Markdown on the left and the formatted note on the right.' },
@@ -27,9 +27,9 @@ const view = ref(views[0].id)
     <div class="wrap">
       <h1>Your notes stay as plain Markdown on your computer</h1>
       <div class="intro">
-        <p>Dotnote is a notes app for Linux. Write in a quick editor, link a notebook to a folder, and review any change an agent proposes before it lands.</p>
+        <p>Dotnote is a notes app for Linux and Windows. Write in a quick editor, link a notebook to a folder, and review any change an agent proposes before it lands.</p>
         <div class="actions">
-          <RouterLink to="/docs/install" class="button">Install from source</RouterLink>
+          <RouterLink to="/docs/install" class="button">Install Dotnote</RouterLink>
           <RouterLink to="/docs">Read the docs</RouterLink>
         </div>
       </div>
@@ -38,8 +38,8 @@ const view = ref(views[0].id)
       </div>
       <div class="picture">
         <div v-for="item in views" :key="item.id" class="view" :class="{ shown: view === item.id }" :aria-hidden="view !== item.id">
-          <img class="on-light" :src="`/shots/${item.id}-light.webp`" :alt="item.alt" width="2040" height="1148" />
-          <img class="on-dark" :src="`/shots/${item.id}-dark.webp`" :alt="item.alt" width="2040" height="1148" />
+          <img class="on-light" :src="`${shots}${item.id}-light.webp`" :alt="item.alt" width="2040" height="1148" />
+          <img class="on-dark" :src="`${shots}${item.id}-dark.webp`" :alt="item.alt" width="2040" height="1148" />
         </div>
       </div>
     </div>
@@ -92,7 +92,7 @@ const view = ref(views[0].id)
       </section>
       <section class="half">
         <h2>A next sentence, if you want one</h2>
-        <p>Pause or start a new line and a suggestion appears in grey. Use your own key or a compatible model on your computer. It’s off until you turn it on.</p>
+        <p>Pause after typing or erasing, or start a new line, and a suggestion appears in grey. Use your own key or a compatible model on your computer. It’s off until you turn it on.</p>
         <RouterLink to="/docs/ai">Set up AI</RouterLink>
         <div class="tint panel"><SuggestAnimation /></div>
       </section>
@@ -122,13 +122,16 @@ const view = ref(views[0].id)
   <section class="tint install">
     <div class="wrap">
       <div>
-        <h2>Install it from source</h2>
-        <p>The script checks what is missing and installs for your user, without sudo. You need Linux, Go 1.26 and Node.js.</p>
+        <h2>Install it with one command</h2>
+        <p>It downloads the latest release, verifies its checksum and installs it for your user, without sudo or administrator rights. For x86-64 Linux and Windows 10 or 11.</p>
         <RouterLink to="/docs/install">See all requirements</RouterLink>
       </div>
-      <pre tabindex="0">git clone {{ repository }}.git
-cd dotnote
-./install.sh</pre>
+      <div class="commands">
+        <h3>Linux</h3>
+        <pre tabindex="0">curl -fsSL https://raw.githubusercontent.com/tapiaw38/dotnote/main/install.sh | sh</pre>
+        <h3>Windows (PowerShell)</h3>
+        <pre tabindex="0">irm https://raw.githubusercontent.com/tapiaw38/dotnote/main/install.ps1 | iex</pre>
+      </div>
     </div>
   </section>
   <SiteFooter />
@@ -166,9 +169,9 @@ dt { font: 700 21px var(--display); }
 dd { margin: 6px 0 0; color: var(--ink-body); }
 
 .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, auto) 1fr; column-gap: clamp(28px, 4vw, 48px); padding-top: clamp(88px, 11vw, 150px); }
-.half { display: grid; grid-row: span 4; grid-template-rows: subgrid; justify-items: start; padding-top: 28px; border-top: 1px solid var(--ink); }
+.half { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 4; grid-template-rows: subgrid; justify-items: start; padding-top: 28px; border-top: 1px solid var(--ink); }
 .half h2 { max-width: 16ch; margin-bottom: 16px; font-size: clamp(28px, 3.2vw, 38px); }
-.half .panel { display: grid; align-items: center; width: 100%; padding: clamp(16px, 2.6vw, 32px); }
+.half .panel { display: grid; grid-template-columns: minmax(0, 1fr); align-items: center; width: 100%; padding: clamp(16px, 2.6vw, 32px); }
 
 table { width: 100%; margin-top: clamp(28px, 4vw, 48px); border-collapse: collapse; }
 th, td { padding: 17px 32px 17px 0; text-align: left; border-bottom: 1px solid var(--line); }
@@ -180,7 +183,10 @@ td:first-child { font-weight: 650; color: var(--ink); }
 .install::before { mask-image: linear-gradient(100deg, transparent 35%, #000 80%); }
 .install .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 72px; align-items: center; padding-block: clamp(64px, 8vw, 112px); }
 .install p { max-width: 46ch; margin-top: 16px; font-size: 18px; color: var(--ink-body); }
-.install pre { padding: 28px 30px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 18px 44px -10px rgb(var(--shade) / .24); }
+.commands { min-width: 0; }
+.commands h3 { margin-bottom: 10px; font: 700 17px var(--display); }
+.commands pre + h3 { margin-top: 24px; }
+.install pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 22px 24px; border: 0; border-radius: 14px; background: var(--paper); box-shadow: 0 18px 44px -10px rgb(var(--shade) / .24); }
 
 @media (max-width: 900px) {
   .head, .pair, .intro, .install .wrap { grid-template-columns: minmax(0, 1fr); }

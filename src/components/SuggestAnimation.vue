@@ -5,8 +5,8 @@
         <p class="title">Rate limiting</p>
         <div class="code">
           <p><i class="hash">##</i> <i class="h">Behaviour</i></p>
-          <p class="line"><span class="type a"><span class="txt">Over the limit, </span><span class="caret"></span></span><span class="ghost ga">return 429 with Retry-After.<span class="done">return 429 with Retry-After.</span><kbd>Tab</kbd></span></p>
-          <p class="line"><span class="rest"></span><span class="ghost gb">The header holds the seconds to wait.<span class="done">The header holds the seconds to wait.</span><kbd>Tab</kbd></span></p>
+          <p class="line"><span class="type a"><span class="txt">Over the limit, </span><span class="caret"></span></span><span class="ghost ga">return 429 with Retry-After.<span class="done">return 429 with Retry-After.</span><wbr><kbd>Tab</kbd></span></p>
+          <p class="line"><span class="rest"></span><span class="ghost gb">The header holds the seconds to wait.<span class="done">The header holds the seconds to wait.</span><wbr><kbd>Tab</kbd></span></p>
         </div>
         <p class="keys"><kbd class="tab">Tab</kbd>Accept<kbd>Esc</kbd>Dismiss</p>
       </div>
@@ -21,7 +21,7 @@ p { margin: 0; }
 i { font-style: normal; }
 .paper { container-type: inline-size; padding: 24px 26px; background: var(--a-paper); color: var(--a-ink); border: 1px solid var(--a-line); border-radius: 14px; box-shadow: 0 18px 40px rgb(var(--shade) / .14); }
 .title { font: 600 1.3rem var(--body); }
-.code { margin: 14px 0 34px; font: 500 min(1rem, 3.1cqw)/2.2 var(--mono); }
+.code { margin: 14px 0 34px; font: 500 min(1rem, max(12px, 3.1cqw))/2.2 var(--mono); }
 .hash { color: var(--a-mark); font-weight: 700; }
 .h { color: var(--a-head); font-weight: 700; }
 .line { white-space: pre; }
@@ -32,9 +32,22 @@ i { font-style: normal; }
 .ghost { position: relative; display: inline-block; color: var(--a-muted); }
 .done { position: absolute; left: 0; top: 0; color: var(--a-ink); background: var(--a-paper); }
 .ghost kbd { margin-left: 8px; font: 600 .8em var(--body); opacity: 0; }
-.keys { display: flex; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--a-line); font-size: .9rem; color: var(--a-muted); }
+.keys { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 14px; border-top: 1px solid var(--a-line); font-size: .9rem; color: var(--a-muted); }
 .keys kbd { padding: 2px 10px; border: 1px solid var(--a-line); border-bottom-width: 3px; border-radius: 6px; background: var(--a-surface); color: var(--a-ink); }
 .keys kbd + kbd, .keys kbd:nth-of-type(2) { margin-left: 14px; }
+
+@container (max-width: 390px) {
+  .code { line-height: 1.9; }
+  .line { white-space: pre-wrap; text-wrap: wrap; }
+  .ghost { display: block; }
+  .done { right: 0; }
+}
+@media (max-width: 420px) { .paper { padding: 20px 14px; } }
+@media (max-width: 360px) {
+  .keys { gap: 6px; font-size: .85rem; }
+  .keys kbd { padding-inline: 7px; }
+  .keys kbd + kbd, .keys kbd:nth-of-type(2) { margin-left: 6px; }
+}
 
 @media (prefers-reduced-motion: no-preference) {
   .suggest:has(.pause input:checked) * { animation-play-state: paused !important; }

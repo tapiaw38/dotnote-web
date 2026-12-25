@@ -8,9 +8,18 @@ Dotnote can act as a local MCP server, so agents such as Claude Code and Codex c
 2. Choose which notebooks to share.
 3. Copy the command for your agent and run it.
 
+The command Preferences shows already points to your profile. With the default one, it looks like this on Linux:
+
 ```sh
 claude mcp add dotnote --scope user -- dotnote mcp --user-data-dir ~/.config/Dotnote
 codex mcp add dotnote -- dotnote mcp --user-data-dir ~/.config/Dotnote
+```
+
+And like this on Windows, with your own user name:
+
+```powershell
+claude mcp add dotnote --scope user -- dotnote mcp --user-data-dir "C:\Users\you\AppData\Roaming\Dotnote"
+codex mcp add dotnote -- dotnote mcp --user-data-dir "C:\Users\you\AppData\Roaming\Dotnote"
 ```
 
 Dotnote has to be running while the agent works.

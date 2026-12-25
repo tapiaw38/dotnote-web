@@ -2,56 +2,101 @@ import { existsSync, mkdirSync, readdirSync } from 'node:fs'
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import { chromium } from 'playwright-core'
-import { preview } from 'vite'
+import { resolveConfig } from 'vite'
+import { headerProblems, panelProblems, tableProblems } from './layout.mjs'
+import { serve } from './pages-server.mjs'
 
 const out = process.env.SHOTS_DIR ?? '/tmp/dotnote-web'
 mkdirSync(out, { recursive: true })
 const cache = join(homedir(), '.cache/ms-playwright')
 const executablePath = process.env.CHROME ?? readdirSync(cache).filter((name) => /^chromium-\d+$/.test(name)).sort().reverse().map((name) => join(cache, name, 'chrome-linux64/chrome')).find(existsSync)
-const server = await preview({ preview: { port: 0, host: '127.0.0.1' }, logLevel: 'error' })
-const base = `http://127.0.0.1:${server.httpServer.address().port}`
+const { base: root, build } = await resolveConfig({}, 'build')
+const server = await serve(build.outDir, root)
+const origin = `http://127.0.0.1:${server.address().port}`
+const base = origin + root
 const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
 let problems = 0
 const fail = (text) => { problems += 1; console.log('FAIL', text) }
 
-const links = new Set(['/'])
+const watch = (page, path) => {
+  page.on('response', (response) => response.status() >= 400 && fail(`${path}: ${response.status()} ${response.url()}`))
+  page.on('request', (request) => request.url().startsWith(origin) && !request.url().startsWith(base) && fail(`${path}: outside ${root}: ${request.url()}`))
+}
+
+const links = new Set([root])
 for (const path of links) {
   const page = await browser.newPage()
   page.on('console', (message) => message.type() === 'error' && fail(`${path}: ${message.text()}`))
   page.on('pageerror', (error) => fail(`${path}: ${error.message}`))
-  const response = await page.goto(base + path)
+  watch(page, path)
+  const response = await page.goto(origin + path)
   if (!response.ok()) fail(`${path}: ${response.status()}`)
   const found = await page.$$eval('a[href^="/"]', (anchors) => anchors.map((anchor) => anchor.getAttribute('href').split('#')[0]))
-  found.forEach((href) => links.add(href))
+  found.forEach((href) => (href.startsWith(root) ? links.add(href) : fail(`${path}: link outside ${root}: ${href}`)))
+  await page.evaluate(() => Promise.all([...document.images].map((image) => ((image.loading = 'eager'), image.decode().catch(() => {})))))
+  const broken = await page.$$eval('img', (images) => images.filter((image) => !image.naturalWidth).map((image) => image.src))
+  broken.forEach((source) => fail(`${path}: broken image ${source}`))
   if ((await page.locator('h1').count()) !== 1) fail(`${path}: needs one h1`)
-  if (path !== '/404' && (await page.title()).includes('not found')) fail(`${path}: not found page`)
-  for (const width of [360, 768, 1280]) {
+  if (path !== `${root}404` && (await page.title()).includes('not found')) fail(`${path}: not found page`)
+  for (const width of [320, 360, 375, 768, 1280]) {
     await page.setViewportSize({ width, height: 800 })
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)
     if (overflow > 0) fail(`${path}: overflows ${overflow}px at ${width}`)
+    const found = [...(await page.evaluate(headerProblems)), ...(await page.evaluate(tableProblems))]
+    found.forEach((problem) => fail(`${path} at ${width}: ${problem}`))
   }
   await page.close()
 }
-console.log('pages', links.size)
+console.log('pages', links.size, 'under', root)
 
-for (const [width, theme] of [[1360, 'light'], [1360, 'dark'], [390, 'light']]) {
+const missing = await browser.newPage()
+missing.on('pageerror', (error) => fail(`404.html: ${error.message}`))
+missing.on('request', (request) => request.url().startsWith(origin) && !request.url().startsWith(base) && fail(`404.html: outside ${root}: ${request.url()}`))
+missing.on('response', (response) => response.status() >= 400 && !response.url().endsWith('/no/such/page') && fail(`404.html: ${response.status()} ${response.url()}`))
+const lost = await missing.goto(`${base}no/such/page`)
+if (lost.status() !== 404) fail(`404.html: status ${lost.status()}`)
+await missing.waitForLoadState('networkidle')
+if (!(await missing.title()).includes('not found')) fail('404.html: not the not found page')
+const home = await missing.locator('a.brand').getAttribute('href')
+if (home !== root) fail(`404.html: home link is ${home}`)
+await missing.close()
+
+const seek = (page, time) => page.evaluate((time) => document.getAnimations().forEach((animation) => { animation.pause(); const { duration, delay } = animation.effect.getTiming(); animation.currentTime = delay + (time % duration) }), time)
+
+for (const width of [320, 375, 390, 1360]) {
+  const page = await browser.newPage({ viewport: { width, height: 900 } })
+  for (const path of ['', 'docs/openspec']) {
+    await page.goto(base + path)
+    await page.evaluate(() => document.fonts.ready)
+    const found = new Set()
+    for (let time = 0; time < 18000; time += 500) {
+      await seek(page, time)
+      for (const problem of await page.evaluate(panelProblems)) found.add(problem)
+    }
+    found.forEach((problem) => fail(`${root}${path} at ${width}: ${problem}`))
+  }
+  await page.close()
+}
+
+for (const [width, theme] of [320, 375, 1360].flatMap((width) => [[width, 'light'], [width, 'dark']])) {
   const page = await browser.newPage({ viewport: { width, height: 900 }, colorScheme: theme })
   await page.goto(base)
-  const seek = (time) => page.evaluate((time) => document.getAnimations().forEach((animation) => { animation.pause(); const { duration, delay } = animation.effect.getTiming(); animation.currentTime = delay + (time % duration) }), time)
   await page.evaluate(() => document.querySelectorAll('img').forEach((image) => (image.loading = 'eager')))
   await page.waitForTimeout(500)
-  await seek(15500)
+  await seek(page, 15500)
   await page.screenshot({ path: join(out, `home-${width}-${theme}.png`), fullPage: true })
-  for (const time of [7700, 10600, 14000]) {
-    await seek(time)
+  for (const time of [2000, 4000, 7700, 10600, 14000]) {
+    await seek(page, time)
     await page.locator('div.flow').screenshot({ path: join(out, `flow-${width}-${theme}-${time}.png`) })
     for (const name of ['demo', 'suggest', 'live']) await page.locator(`div.${name}`).screenshot({ path: join(out, `${name}-${width}-${theme}-${time}.png`) })
   }
-  await page.goto(`${base}/docs/openspec`)
-  await page.screenshot({ path: join(out, `docs-${width}-${theme}.png`) })
+  for (const name of ['install', 'shortcuts', 'agents', 'data', 'search', 'links', 'export', 'http-api', 'openspec']) {
+    await page.goto(`${base}docs/${name}`)
+    await page.screenshot({ path: join(out, `${name}-${width}-${theme}.png`), fullPage: true })
+  }
   await page.close()
 }
 await browser.close()
-await server.close()
+server.close()
 console.log(problems ? `${problems} problems` : 'ok')
 process.exit(problems ? 1 : 0)

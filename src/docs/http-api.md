@@ -6,6 +6,8 @@ It only listens on `127.0.0.1`, on port 19840 unless you change it, and every re
 
 ## Read
 
+The examples on this page are written for a Linux shell. In PowerShell, adapt the variables, quoting and line breaks.
+
 ```sh
 TOKEN='paste your token'
 BASE='http://127.0.0.1:19840'
