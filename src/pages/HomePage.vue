@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
+import { ref } from 'vue'
 import FlowAnimation from '../components/FlowAnimation.vue'
 import LiveSync from '../components/LiveSync.vue'
 import PaletteAnimation from '../components/PaletteAnimation.vue'
@@ -12,7 +13,12 @@ useHead({
   meta: [{ name: 'description', content: 'A Markdown notes app for Linux that keeps your notes on your computer, syncs with folders and lets agents propose changes you approve.' }],
 })
 
-const alt = 'Dotnote with the notebook sidebar, the note list and a Markdown note open in the editor.'
+const views = [
+  { id: 'edit', label: 'Edit', alt: 'Dotnote with the notebook sidebar, the note list and a Markdown note open in the editor.' },
+  { id: 'split', label: 'Split', alt: 'The same note in split view, with Markdown on the left and the formatted note on the right.' },
+  { id: 'preview', label: 'Preview', alt: 'The same note in preview, showing a formula, a table and a task list.' },
+]
+const view = ref(views[0].id)
 </script>
 
 <template>
@@ -27,9 +33,14 @@ const alt = 'Dotnote with the notebook sidebar, the note list and a Markdown not
           <RouterLink to="/docs">Read the docs</RouterLink>
         </div>
       </div>
+      <div class="views" role="group" aria-label="Editor view shown in the image">
+        <button v-for="item in views" :key="item.id" type="button" :aria-pressed="view === item.id" @click="view = item.id">{{ item.label }}</button>
+      </div>
       <div class="picture">
-        <img class="on-light" src="/shots/edit-light.webp" :alt="alt" width="2040" height="1148" />
-        <img class="on-dark" src="/shots/edit-dark.webp" :alt="alt" width="2040" height="1148" />
+        <div v-for="item in views" :key="item.id" class="view" :class="{ shown: view === item.id }" :aria-hidden="view !== item.id">
+          <img class="on-light" :src="`/shots/${item.id}-light.webp`" :alt="item.alt" width="2040" height="1148" />
+          <img class="on-dark" :src="`/shots/${item.id}-dark.webp`" :alt="item.alt" width="2040" height="1148" />
+        </div>
       </div>
     </div>
   </section>
@@ -132,7 +143,13 @@ h1 { max-width: 15ch; font-size: clamp(42px, 7.2vw, 88px); font-weight: 760; let
 .intro p { max-width: 50ch; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--ink-body); }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
 .actions a:not(.button) { font-weight: 600; }
-.picture { margin-top: clamp(36px, 5vw, 60px); border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px rgb(var(--shade) / .12), 0 36px 80px -12px rgb(var(--shade) / .34); }
+.views { display: flex; width: max-content; margin: clamp(32px, 4vw, 48px) auto 16px; padding: 4px; gap: 2px; border-radius: 99px; background: var(--paper); box-shadow: 0 4px 16px rgb(var(--shade) / .1); }
+.views button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: none; color: var(--ink-body); font: 600 16px var(--body); cursor: pointer; transition: background-color .2s, color .2s; }
+.views button:hover { color: var(--violet); }
+.views button[aria-pressed='true'] { background: var(--violet); color: var(--on-violet); }
+.view { grid-area: 1 / 1; opacity: 0; transition: opacity .25s; }
+.view.shown { opacity: 1; }
+.picture { display: grid; border-radius: 14px; overflow: hidden; background: var(--panel); box-shadow: 0 0 0 1px rgb(var(--shade) / .12), 0 36px 80px -12px rgb(var(--shade) / .34); }
 .picture img { width: 100%; }
 
 .feature { padding-top: clamp(88px, 11vw, 150px); }
@@ -173,6 +190,7 @@ td:first-child { font-weight: 650; color: var(--ink); }
 }
 @media (max-width: 600px) {
   .panel { margin-inline: -8px; border-radius: 18px; }
+  .view { min-width: 0; }
   .picture img { width: 200%; max-width: none; margin-left: -70%; }
   thead { position: absolute; clip-path: inset(50%); }
   table { display: block; border-top: 1px solid var(--rule); }

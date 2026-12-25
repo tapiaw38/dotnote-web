@@ -92,6 +92,8 @@ const install = ({ library, html, view, theme, proposal, agents }) => {
 
 const scenes = [
   { name: 'edit', view: 'edit' },
+  { name: 'split', view: 'split' },
+  { name: 'preview', view: 'preview' },
 ]
 
 try {
