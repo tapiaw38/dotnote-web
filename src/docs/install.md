@@ -1,3 +1,7 @@
+<script setup>
+import VersionCommand from '../components/VersionCommand.vue'
+</script>
+
 # Install
 
 Dotnote runs on Linux and Windows. One command downloads the [latest release](https://github.com/tapiaw38/dotnote/releases/latest), verifies its SHA-256 checksum and installs it for your user.
@@ -40,16 +44,11 @@ Run the same command again to update. Your notes and settings are kept.
 
 To install a specific release on Linux:
 
-```sh
-curl -fsSL https://raw.githubusercontent.com/tapiaw38/dotnote/main/install.sh | DOTNOTE_VERSION=0.1.1 sh
-```
+<VersionCommand system="linux" />
 
 On Windows:
 
-```powershell
-$env:DOTNOTE_VERSION = '0.1.1'
-irm https://raw.githubusercontent.com/tapiaw38/dotnote/main/install.ps1 | iex
-```
+<VersionCommand system="windows" />
 
 ## Try it with a separate profile
 
