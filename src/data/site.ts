@@ -1,4 +1,5 @@
 export const repository = 'https://github.com/tapiaw38/dotnote'
+export const support = 'https://cafecito.app/dotnote'
 
 export type DocPage = { slug: string; title: string; summary: string }
 export type DocGroup = { title: string; pages: DocPage[] }
