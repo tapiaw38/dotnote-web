@@ -36,6 +36,8 @@ If a change is outside the view, it waits for you: a small button says how many 
 
 This needs Dotnote 0.2.0 or later and shows in the Edit and Split views. Changes that arrive through [folder sync](/docs/folder-sync) aren’t highlighted, and pending highlights are cleared when you close Dotnote.
 
+To turn this off, open Preferences → Integrations → Agent bridge and clear **Highlight agent changes**. This setting needs Dotnote 0.3.0 or later.
+
 ## What an agent can do
 
 | Tool | What it does |
