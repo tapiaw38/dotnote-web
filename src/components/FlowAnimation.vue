@@ -3,7 +3,7 @@
     <ol class="steps">
       <li class="s1"><strong>You write</strong><span>Plain Markdown in a note.</span></li>
       <li class="s2"><strong>An agent proposes</strong><span>It reads what you shared and suggests an edit.</span></li>
-      <li class="s3"><strong>You decide</strong><span>Compare before and after, then accept.</span></li>
+      <li class="s3"><strong>You decide</strong><span>Check each changed line, then accept.</span></li>
       <li class="s4"><strong>The file follows</strong><span>The linked folder gets the same text.</span></li>
     </ol>
 
@@ -39,8 +39,10 @@
           <p class="dtitle">Review agent proposal</p>
           <p class="from">Claude Code · Rate limiting</p>
           <div class="diff">
-            <div><small>Before</small><p>- [ ] Send Retry-After</p></div>
-            <div><small>Proposed</small><p>- [x] Send Retry-After</p><p>- [ ] Tell API clients</p></div>
+            <p class="same">- [x] Pick the algorithm</p>
+            <p class="minus">− - [ ] Send Retry-After</p>
+            <p class="plus">+ - [x] Send Retry-After</p>
+            <p class="plus">+ - [ ] Tell API clients</p>
           </div>
           <p class="actions"><span>Reject</span><span class="accept">Accept change
             <svg class="pointer" viewBox="0 0 24 24" width="24" height="24"><path d="M4 2l15 11.5-7 .9L8.6 21z" fill="#fff" stroke="#1b1540" stroke-width="1.6" stroke-linejoin="round" /></svg>
@@ -123,10 +125,11 @@ i { font-style: normal; }
 .dialog { position: absolute; left: calc(50% + 84px); bottom: 22px; width: min(500px, 100% - 196px); translate: -50% 0; padding: 16px 18px; background: var(--a-paper); border: 1px solid var(--a-line); border-radius: 12px; box-shadow: 0 18px 50px rgb(var(--shade) / .32); opacity: 0; }
 .dtitle { font-weight: 700; font-size: 1rem; }
 .from { color: var(--a-muted); }
-.diff { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0 14px; }
-.diff > div { background: var(--a-code); border: 1px solid var(--a-line); border-radius: 7px; padding: 8px 12px; font: .74rem/1.7 var(--mono); overflow: hidden; }
-.diff small { font: 600 .76rem var(--body); color: var(--a-muted); }
-.diff > div + div p { background: var(--a-hit); }
+.diff { margin: 10px 0 14px; padding: 8px 12px; background: var(--a-code); border: 1px solid var(--a-line); border-radius: 7px; font: .74rem/1.7 var(--mono); overflow: hidden; }
+.diff p { border-radius: 0; }
+.diff .same::before { content: '  '; }
+.diff .minus { background: color-mix(in srgb, #d63a4c 20%, var(--a-paper)); }
+.diff .plus { background: color-mix(in srgb, #1c9c5a 22%, var(--a-paper)); }
 .actions { display: flex; justify-content: flex-end; gap: 8px; }
 .actions span { padding: 6px 14px; border: 1px solid var(--a-line); border-radius: 7px; }
 .actions .accept { position: relative; background: var(--a-accent); color: var(--a-accent-ink); border-color: transparent; font-weight: 650; }
@@ -153,9 +156,10 @@ i { font-style: normal; }
   .side { display: none; }
   .dialog { left: 50%; width: calc(100% - 28px); }
   .editor { padding: 16px; }
-  .diff { grid-template-columns: 1fr; gap: 6px; }
 }
 @media (max-width: 420px) {
+  .dialog { width: calc(100% - 16px); padding-inline: 12px; }
+  .diff { padding-inline: 8px; }
   .ask .txt { white-space: pre-wrap; }
   .ask .caret { display: none; }
 }

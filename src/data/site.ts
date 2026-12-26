@@ -16,7 +16,7 @@ export const docGroups: DocGroup[] = [
   {
     title: 'Write',
     pages: [
-      { slug: 'editor', title: 'Editor', summary: 'Views, the slash menu, tables, math, diagrams and Vim mode.' },
+      { slug: 'editor', title: 'Editor', summary: 'Views, the slash menu, code blocks, tables, math, diagrams and Vim mode.' },
       { slug: 'links', title: 'Links between notes', summary: 'Point to a note, one of its headings or a range of lines.' },
       { slug: 'search', title: 'Search', summary: 'Filter by tag, status, notebook and title, or jump with Quick Open.' },
       { slug: 'capture', title: 'Quick capture', summary: 'Write a note from anywhere on your desktop.' },

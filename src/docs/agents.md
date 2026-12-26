@@ -22,11 +22,15 @@ claude mcp add dotnote --scope user -- dotnote mcp --user-data-dir "C:\Users\you
 codex mcp add dotnote -- dotnote mcp --user-data-dir "C:\Users\you\AppData\Roaming\Dotnote"
 ```
 
-Dotnote has to be running while the agent works.
+Open Dotnote before you start the agent. Since version 0.5.0, an agent that was already connected recovers by itself when you restart Dotnote or turn the bridge off and on. It has to read a note again before changing it.
 
 ## Review a proposal
 
-When an agent proposes something, the sidebar shows it. Open it to compare the text before and after, then accept or reject it.
+When an agent proposes something, the sidebar shows it. Open it to see the exact changes line by line, with added lines in green and removed lines in red, then accept or reject it. Changes far apart appear as separate regions.
+
+If the note changed after the agent read it, accepting is refused: your note stays as it is and the proposal waits.
+
+The line by line review needs Dotnote 0.5.0 or later. Earlier versions show the text before and after.
 
 ## See what changed
 
@@ -54,6 +58,8 @@ To turn this off, open Preferences → Integrations → Agent bridge and clear *
 
 ## Direct write
 
-If you trust an agent with a notebook, turn on Direct write. It can then create, edit, move, tag and trash notes in shared notebooks without asking. Edits keep a revision and deletions only go to Trash. Linking a folder still needs your approval.
+If you trust an agent with a notebook, turn on Direct write and keep proposals allowed. It can then create, edit, move, tag and trash notes in shared notebooks without asking. Edits keep a revision and deletions only go to Trash. Linking a folder still needs your approval.
+
+Since version 0.5.0, Direct write only works while proposals are allowed, so turning proposals off leaves agents read-only. What an agent writes this way also appears in its activity in the sidebar.
 
 If you were editing a note when an agent changed it, your text is saved separately as a “(conflicted copy)”.

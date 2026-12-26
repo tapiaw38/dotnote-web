@@ -14,7 +14,9 @@ Import a single `.md` file or a whole folder, including its subfolders. The orig
 | HTML | A page for a note, or one per note in a notebook |
 | PDF | One note, in A4 or Letter |
 
-On Windows, PDF export needs Microsoft Edge.
+HTML and PDF keep code colours, line numbers, footnotes, alerts and diagrams.
+
+On Windows, PDF export needs Microsoft Edge. On Linux, use Dotnote 0.4.0 or later: earlier versions could close while exporting a PDF.
 
 ## Publish to a Gist
 
