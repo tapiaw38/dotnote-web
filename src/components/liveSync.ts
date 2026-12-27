@@ -1,6 +1,6 @@
 import { computed, onBeforeUnmount, ref } from 'vue'
 
-export type Actor = 'you' | 'claude'
+export type Actor = 'you' | 'claude' | 'vim'
 export type Trip = { id: number; to: 'file' | 'note' }
 
 const original = `# Dark mode
@@ -37,16 +37,20 @@ export function useLiveSync() {
   const author = ref<Actor | null>(null)
   const prompt = ref('')
   const answer = ref('')
-  const step = ref(0)
   const reloads = ref(0)
   const trip = ref<Trip | null>(null)
   const timers = new Set<ReturnType<typeof setTimeout>>()
-  let pendingNote: ReturnType<typeof setTimeout> | undefined
+  let debounce: ReturnType<typeof setTimeout> | undefined
+  let flight: ReturnType<typeof setTimeout> | undefined
+  let newest: 'note' | 'file' = 'note'
   let run = 0
   let trips = 0
 
   const modified = computed(() => file.value !== original)
-  const nextIdea = computed(() => ideas[step.value])
+  const requests = computed(() => {
+    const lines = file.value.split('\n')
+    return ideas.map((idea) => ({ ...idea, done: lines.includes(idea.line) }))
+  })
   const vimMessage = computed(() => describe(file.value))
 
   function later(task: () => void, delay: number) {
@@ -61,7 +65,7 @@ export function useLiveSync() {
   function travel(to: Trip['to'], arrive: () => void) {
     syncing.value = true
     trip.value = { id: ++trips, to }
-    later(() => {
+    return later(() => {
       syncing.value = false
       trip.value = null
       arrive()
@@ -75,27 +79,62 @@ export function useLiveSync() {
     reloads.value += 1
   }
 
-  function cancelPendingNote() {
-    if (!pendingNote) return
-    clearTimeout(pendingNote)
-    timers.delete(pendingNote)
-    pendingNote = undefined
+  function cancelSync() {
+    for (const timer of [debounce, flight]) {
+      if (!timer) continue
+      clearTimeout(timer)
+      timers.delete(timer)
+    }
+    if (flight) {
+      syncing.value = false
+      trip.value = null
+    }
+    debounce = flight = undefined
   }
 
-  function noteChanged() {
-    cancelPendingNote()
-    pendingNote = later(() => {
-      pendingNote = undefined
-      travel('file', () => saveFile(note.value, 'you'))
+  function deliver() {
+    if (newest === 'note') saveFile(note.value, 'you')
+    else note.value = file.value
+  }
+
+  function scheduleSync(from: typeof newest) {
+    cancelSync()
+    newest = from
+    debounce = later(() => {
+      debounce = undefined
+      flight = travel(from === 'note' ? 'file' : 'note', () => {
+        flight = undefined
+        deliver()
+      })
     }, syncDelay)
   }
 
+  const noteChanged = () => scheduleSync('note')
+
+  function fileChanged() {
+    author.value = 'vim'
+    scheduleSync('file')
+  }
+
+  // Switching panes saves first, so the other side never edits stale text.
+  function flush() {
+    if (!debounce && !flight) return
+    cancelSync()
+    deliver()
+  }
+
   function claudeWrites(line: string) {
-    cancelPendingNote()
-    saveFile(withLine(note.value, line), 'claude')
+    const latest = newest === 'note' ? note.value : file.value
+    cancelSync()
+    saveFile(withLine(latest, line), 'claude')
+    newest = 'file'
     travel('note', () => {
+      if (newest === 'file') {
+        note.value = file.value
+        return
+      }
       note.value = withLine(note.value, line)
-      if (note.value !== file.value) noteChanged()
+      noteChanged()
     })
   }
 
@@ -103,8 +142,7 @@ export function useLiveSync() {
     return new Promise<void>((resolve, reject) => later(() => (current === run ? resolve() : reject(new Cancelled())), delay))
   }
 
-  async function askClaude(current = run) {
-    const idea = nextIdea.value
+  async function askClaude(idea: (typeof ideas)[number] | undefined = requests.value.find((request) => !request.done), current = run) {
     if (!idea || working.value) return
     working.value = true
     active.value = 'claude'
@@ -117,7 +155,6 @@ export function useLiveSync() {
       }
       await pause(700, current)
       answer.value = 'Update(design.md)'
-      step.value += 1
       claudeWrites(idea.line)
       await pause(500, current)
     } finally {
@@ -128,7 +165,7 @@ export function useLiveSync() {
   function clearTimers() {
     timers.forEach(clearTimeout)
     timers.clear()
-    pendingNote = undefined
+    debounce = flight = undefined
     syncing.value = false
     working.value = false
     trip.value = null
@@ -142,7 +179,7 @@ export function useLiveSync() {
     author.value = null
     prompt.value = ''
     answer.value = ''
-    step.value = 0
+    newest = 'note'
   }
 
   async function guard(task: () => Promise<void>) {
@@ -168,7 +205,7 @@ export function useLiveSync() {
           await pause(38 + Math.random() * 34, current)
         }
         await pause(syncDelay + travelTime + 1700, current)
-        await askClaude(current)
+        await askClaude(undefined, current)
         await pause(5200, current)
       }
     })
@@ -186,22 +223,23 @@ export function useLiveSync() {
     note.value = file.value
   }
 
-  function focusNote() {
+  function focus(pane: 'you' | 'vim') {
     takeOver()
+    flush()
     touched.value = true
-    active.value = 'you'
+    active.value = pane
   }
 
-  function ask() {
+  function ask(request: (typeof ideas)[number]) {
     takeOver()
     touched.value = true
-    return guard(() => askClaude())
+    return guard(() => askClaude(request))
   }
 
   onBeforeUnmount(stop)
 
   return {
-    original, note, file, modified, playing, touched, syncing, working, active, author, prompt, answer, nextIdea, reloads,
-    vimMessage, trip, noteChanged, focusNote, ask, play, stop, reset,
+    original, note, file, modified, playing, touched, syncing, working, active, author, prompt, answer, requests, reloads,
+    vimMessage, trip, noteChanged, fileChanged, focus, ask, play, stop, reset,
   }
 }

@@ -4,8 +4,8 @@ import MarkdownArea from './MarkdownArea.vue'
 import { useLiveSync } from './liveSync'
 
 const {
-  original, note, file, modified, playing, touched, syncing, working, active, author, prompt, answer, nextIdea, reloads,
-  vimMessage, trip, noteChanged, focusNote, ask, play, stop, reset,
+  original, note, file, modified, playing, touched, syncing, working, active, author, prompt, answer, requests, reloads,
+  vimMessage, trip, noteChanged, fileChanged, focus, ask, play, stop, reset,
 } = useLiveSync()
 
 const root = ref<HTMLElement | null>(null)
@@ -13,6 +13,7 @@ let observer: IntersectionObserver | undefined
 
 const changedBy = computed(() => {
   if (author.value === 'claude') return 'Changed by Claude'
+  if (author.value === 'vim') return 'Edited here'
   return author.value === 'you' ? 'Changed from Dotnote' : ''
 })
 const status = computed(() => (touched.value && changedBy.value ? `design.md: ${changedBy.value}. The note and the file match.` : ''))
@@ -49,7 +50,7 @@ onBeforeUnmount(() => observer?.disconnect())
         <p class="bar"><img src="/logo.svg" alt="" width="16" height="16" /><b>Dotnote</b><span class="where">dark-mode › design</span><span class="end">{{ syncing ? 'Syncing…' : 'Synced' }}</span></p>
         <MarkdownArea
           v-model="note" class="area" label="Edit design in Dotnote" :original="original"
-          :caret="playing && active === 'you'" @focusin="focusNote" @edit="noteChanged"
+          :caret="playing && active === 'you'" @focusin="focus('you')" @edit="noteChanged"
         />
       </section>
 
@@ -62,13 +63,15 @@ onBeforeUnmount(() => observer?.disconnect())
             <p><span class="dim">&gt;</span> {{ prompt }}<i v-if="working && !answer" class="caret"></i></p>
             <p v-if="answer" class="answer"><b>●</b> {{ answer }}</p>
           </div>
-          <button type="button" :disabled="!nextIdea || (working && !playing)" @click="ask">{{ nextIdea ? 'Ask Claude for an edit' : 'Claude has no more ideas' }}</button>
+          <div class="requests" role="group" aria-label="Ask Claude for an edit">
+            <button v-for="request in requests" :key="request.line" type="button" :disabled="request.done || (working && !playing)" @click="ask(request)">{{ request.ask }}</button>
+          </div>
         </section>
 
-        <section class="pane vim" aria-label="Neovim, showing the file">
+        <section class="pane vim" :class="{ active: active === 'vim' }" aria-label="Neovim">
           <p class="bar"><b>nvim</b><span class="where">design.md</span><span class="end">{{ changedBy }}</span></p>
-          <MarkdownArea :model-value="file" class="area" label="design.md as shown in Neovim" :original="original" signs readonly />
-          <p class="statusline"><b>NORMAL</b><span :key="reloads" :class="{ fresh: reloads }">{{ vimMessage }}</span></p>
+          <MarkdownArea v-model="file" class="area" label="Edit design.md in Neovim" :original="original" signs @focusin="focus('vim')" @focusout="active = null" @edit="fileChanged" />
+          <p class="statusline"><b>{{ active === 'vim' ? 'INSERT' : 'NORMAL' }}</b><span :key="reloads" :class="{ fresh: reloads }">{{ vimMessage }}</span></p>
         </section>
       </div>
     </div>
@@ -80,7 +83,7 @@ onBeforeUnmount(() => observer?.disconnect())
     </div>
   </div>
   <div class="controls">
-    <p>Type in Dotnote or ask Claude. Neovim is only watching.</p>
+    <p>Write in Dotnote or in Neovim, or ask Claude for an edit.</p>
     <button type="button" @click="toggle">{{ playing ? 'Stop the demo' : 'Play the demo' }}</button>
     <button v-if="!playing && (modified || file !== note)" type="button" @click="startOver">Start over</button>
   </div>
@@ -102,9 +105,10 @@ p { margin: 0; }
 .answer { animation: appear .45s cubic-bezier(.22, 1, .36, 1) both; }
 .answer b { color: var(--a-accent); }
 .caret { display: inline-block; height: 1.1em; margin-left: 2px; border-right: 2px solid var(--violet); vertical-align: -.2em; }
-.claude button { align-self: flex-start; min-height: 44px; margin: 4px 16px 14px; padding: 0 18px; border: 0; border-radius: 8px; background: var(--a-accent); color: var(--a-accent-ink); font: 650 .95rem var(--body); cursor: pointer; }
-.claude button:hover:not(:disabled) { filter: brightness(1.12); }
-.claude button:disabled { background: var(--a-side); color: var(--a-muted); cursor: default; }
+.requests { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 16px 14px; }
+.requests button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 8px; background: var(--a-accent); color: var(--a-accent-ink); font: 650 .9rem var(--body); cursor: pointer; }
+.requests button:hover:not(:disabled) { filter: brightness(1.12); }
+.requests button:disabled { background: var(--a-side); color: var(--a-muted); cursor: default; }
 .statusline { display: flex; align-items: center; gap: 12px; font: .8rem/2.3 var(--mono); background: var(--a-side); }
 .statusline b { padding: 0 12px; background: var(--a-accent); color: var(--a-accent-ink); }
 .fresh { animation: appear .45s cubic-bezier(.22, 1, .36, 1) both; }

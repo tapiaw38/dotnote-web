@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
 
-const props = defineProps<{ label: string; original: string; signs?: boolean; caret?: boolean; readonly?: boolean }>()
+const props = defineProps<{ label: string; original: string; signs?: boolean; caret?: boolean }>()
 const emit = defineEmits<{ edit: [] }>()
 const text = defineModel<string>({ required: true })
 const layer = ref<HTMLElement | null>(null)
@@ -30,7 +30,7 @@ function onScroll(event: Event) {
       <div v-for="(line, index) in lines" :key="index" class="row" :class="{ added: line.added, heading: line.heading }"><span class="mark">{{ line.mark }}</span><span>{{ line.rest }}</span><i v-if="caret && index === caretLine" class="caret"></i></div>
     </div>
     <textarea
-      v-model="text" :readonly="readonly" :aria-label="label" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"
+      v-model="text" :aria-label="label" wrap="off" spellcheck="false" autocomplete="off" autocapitalize="off"
       @input="emit('edit')" @scroll="onScroll"
     ></textarea>
   </div>
