@@ -47,7 +47,10 @@ To turn this off, open Preferences → Integrations → Agent bridge and clear *
 | Tool | What it does |
 | --- | --- |
 | `list_notebooks`, `search_notes`, `read_note` | Read shared notes |
-| `list_templates` | See the built-in templates |
+| `read_backlinks` | List the shared notes that link to one |
+| `read_attachment` | Read an image or text file of a shared note, up to 5 MB |
+| `list_templates` | See the built-in templates, and yours if you share them |
+| `propose_create_notebook` | Suggest a notebook inside a shared one |
 | `propose_create_note` | Suggest a new note |
 | `propose_patch_note` | Suggest an edit |
 | `propose_set_note_status` | Suggest a new status |
@@ -56,9 +59,17 @@ To turn this off, open Preferences → Integrations → Agent bridge and clear *
 | `proposal_status` | Check whether you accepted |
 | `sync_note` | Write a note to its linked folder |
 
+`read_backlinks`, `read_attachment` and `propose_create_notebook` need Dotnote 0.6.0 or later. A notebook created this way is shared with agents too.
+
+## Share your templates
+
+Agents only see the built-in templates unless you turn on **Share custom templates** in Preferences → Integrations → Agent bridge. Connected agents can then read the contents of your templates and their instructions for agents. It is off by default and needs Dotnote 0.6.0 or later.
+
 ## Direct write
 
 If you trust an agent with a notebook, turn on Direct write and keep proposals allowed. It can then create, edit, move, tag and trash notes in shared notebooks without asking. Edits keep a revision and deletions only go to Trash. Linking a folder still needs your approval.
+
+Since version 0.6.0, it can also create notebooks inside a shared one and attach files of up to 350 KB.
 
 Since version 0.5.0, Direct write only works while proposals are allowed, so turning proposals off leaves agents read-only. What an agent writes this way also appears in its activity in the sidebar.
 

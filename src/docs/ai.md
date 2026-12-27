@@ -17,3 +17,11 @@ Turn on Next edit suggestions in Preferences → Integrations. When you pause af
 You can set a separate, faster model for suggestions.
 
 To make a suggestion, Dotnote sends the text around your cursor, the note’s title and the heading you are under, up to 4 KB in total. Leave suggestions off if you don’t want that.
+
+## Use linked notes as context
+
+Suggestions can also take into account the notes linked from or to the open one. Turn on **Use linked notes as context** in Preferences → Integrations, below the suggestions.
+
+It is off by default because it sends more to your provider: the titles and first lines of up to 3 linked notes, at most 1 KB of the 4 KB. They can come from any notebook. The option turns itself off when you change the provider.
+
+This needs Dotnote 0.6.0 or later.

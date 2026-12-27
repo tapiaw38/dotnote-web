@@ -7,6 +7,12 @@ Everything is in one folder on your computer. There is no account and no Dotnote
 | Linux | `~/.config/Dotnote`, or `Dotnote` inside `XDG_CONFIG_HOME` if you set it |
 | Windows | `%AppData%\Dotnote` |
 
+## Update if you use 0.5.0 or earlier on Linux
+
+Versions 0.1.0 to 0.5.0 could lose changes on Linux during the first session of a new profile, or of one brought from the older Electron app. It could happen if another program, such as `sqlite3`, opened and closed `library.sqlite` while Dotnote was running, and Dotnote then didn’t close normally.
+
+Version 0.6.0 fixes it. Close Dotnote normally, then [update](/docs/install).
+
 ## What’s in it
 
 Notes, notebooks, tags, revisions and Trash live in `library.sqlite`, a regular SQLite database. Settings are JSON files next to it. Keys and tokens are kept in the system keyring instead, which on Windows is Credential Manager.
@@ -18,6 +24,7 @@ Only when you use a feature that needs it:
 - **AI:** the text described in [AI in the editor](/docs/ai) goes to the provider you chose.
 - **Publishing:** the note goes to GitHub.
 - **Web images:** the image’s site gets a request after you allow it.
+- **Pasted addresses:** the site gets a request if you choose to use the page title or insert the code.
 - **Agents:** an agent you connect may send what it reads to its own provider.
 
 ## Backups

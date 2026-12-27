@@ -14,11 +14,15 @@ These are the defaults on Linux and Windows. Change them in Preferences → Keyb
 | `Ctrl+Shift+D` | Focus mode |
 | `Ctrl+D` | Duplicate the note |
 | `Ctrl+Enter` | Edit the selection with AI |
+| `Ctrl+Shift+J` | Select the next occurrence |
+| `Ctrl+Shift+L` | Select every occurrence |
 | `Ctrl+Shift+T` | Show or hide the table toolbar |
 | `Alt+←` and `Alt+→` | Previous and next note |
 | `Ctrl+,` | Preferences |
 | `F11` | Full screen |
 | `Ctrl+Q` | Quit |
+
+The two occurrence shortcuts need Dotnote 0.6.0 or later. If you already use one of those combinations for something else, yours is kept and the new command starts without a shortcut. For the rest of the cursor shortcuts, see [Several cursors](/docs/editor#several-cursors).
 
 In Vim mode, `Ctrl+D` scrolls half a page instead of duplicating the note, except while you are inserting text.
 

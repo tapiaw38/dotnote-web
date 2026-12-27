@@ -8,6 +8,37 @@ Type `/` on a line to insert headings, lists, tasks, code blocks, tables, images
 
 Suggestions for `/`, `[[`, alerts and emoji come back when you erase back to text that matches, for example after a typo. If you closed the menu with `Esc`, erasing doesn’t reopen it.
 
+## Lists
+
+`Tab` nests a list item under the one above and `Shift+Tab` moves it back up. Ordered lists are renumbered for you. If you need `Tab` to move the focus instead, press `Ctrl+M`; press it again to go back.
+
+This needs Dotnote 0.6.0 or later.
+
+## Several cursors
+
+Edit in more than one place at once:
+
+| Shortcut | What it does |
+| --- | --- |
+| `Ctrl+click` | Add a cursor |
+| `Ctrl+Alt+↑` and `Ctrl+Alt+↓` | Add a cursor above or below |
+| `Alt+drag` | Select a rectangle |
+| `Ctrl+Shift+J` | Select the next occurrence |
+| `Ctrl+Shift+L` | Select every occurrence |
+| `Esc` | Go back to one cursor |
+
+Some Linux desktops keep `Alt+drag` or the `Ctrl+Alt` arrows for moving windows. `Ctrl+click` always works. Several cursors need Dotnote 0.6.0 or later.
+
+## Paste a web address
+
+When you paste an address, a small menu offers what to do with it. Click an option, or press `Alt+Enter` to reach the menu from the keyboard:
+
+- **Keep URL** leaves the address as it is.
+- **Use page title** turns it into a link with the title of the page.
+- **Insert code** appears for lines of a file on GitHub and brings in that code.
+
+Pasting alone never contacts the site. Dotnote only does so when you choose the page title or the code. This needs version 0.6.0 or later.
+
 ## Code blocks
 
 Write the language after the opening fence to colour the code. You can add the file it comes from, the first line number and a title:
@@ -23,6 +54,8 @@ func (b *Bucket) Allow() bool {
 The preview shows them above the code with line numbers and a copy button, which copies only the code. More than 100 languages are recognised, and the ones you don’t use aren’t loaded.
 
 Code blocks like these, footnotes and coloured alerts in the preview need Dotnote 0.4.0 or later.
+
+Since version 0.6.0, Dotnote suggests languages as you start a block.
 
 ## Footnotes
 
