@@ -23,12 +23,16 @@ const watch = (page, path) => {
   page.on('request', (request) => request.url().startsWith(origin) && !request.url().startsWith(base) && fail(`${path}: outside ${root}: ${request.url()}`))
 }
 
+const release = 'https://api.github.com/repos/tapiaw38/dotnote/releases/latest'
+const releaseFixture = { tag_name: 'v0.6.2' }
+const releaseHeaders = { 'access-control-allow-origin': '*' }
 const links = new Set([root])
 for (const path of links) {
   const page = await browser.newPage()
   page.on('console', (message) => message.type() === 'error' && fail(`${path}: ${message.text()}`))
   page.on('pageerror', (error) => fail(`${path}: ${error.message}`))
   watch(page, path)
+  await page.route(release, (route) => route.fulfill({ json: releaseFixture, headers: releaseHeaders }))
   const response = await page.goto(origin + path)
   if (!response.ok()) fail(`${path}: ${response.status()}`)
   const found = await page.$$eval('a[href^="/"]', (anchors) => anchors.map((anchor) => anchor.getAttribute('href').split('#')[0]))
@@ -48,6 +52,38 @@ for (const path of links) {
   await page.close()
 }
 console.log('pages', links.size, 'under', root)
+
+for (const available of [true, false]) {
+  const page = await browser.newPage()
+  await page.route(release, (route) => route.fulfill(available
+    ? { json: releaseFixture, headers: releaseHeaders }
+    : { status: 503, headers: releaseHeaders }))
+  const fetched = page.waitForResponse(release)
+  await page.goto(`${base}docs/install`)
+  await fetched
+  const commands = page.locator('pre[tabindex="0"] code')
+  if (available) await page.getByText(/DOTNOTE_VERSION=0\.6\.2/).waitFor()
+  const text = await commands.allTextContents()
+  if (text.length !== 2 || !text.every((command) => command.includes('DOTNOTE_VERSION') === available))
+    fail(`install: incorrect version pin with GitHub ${available ? 'available' : 'unavailable'}`)
+  await page.close()
+}
+
+const hovered = await browser.newPage({ viewport: { width: 1400, height: 900 } })
+await hovered.route(release, (route) => route.fulfill({ json: releaseFixture, headers: releaseHeaders }))
+await hovered.goto(base)
+await hovered.waitForTimeout(3500)
+const orbit = await hovered.locator('.orbit').boundingBox()
+const logoFrame = () => hovered.evaluate(() => document.querySelector('.orbit canvas').toDataURL())
+let stuck = 0
+for (let move = 0; move < 6; move += 1) {
+  const before = await logoFrame()
+  await hovered.mouse.move(orbit.x + orbit.width * (0.3 + move * 0.08), orbit.y + orbit.height / 2)
+  await hovered.waitForTimeout(120)
+  if ((await logoFrame()) === before) stuck += 1
+}
+if (stuck) fail(`home: logo particles ignored ${stuck} of 6 hovers`)
+await hovered.close()
 
 const missing = await browser.newPage()
 missing.on('pageerror', (error) => fail(`404.html: ${error.message}`))

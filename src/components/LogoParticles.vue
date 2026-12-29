@@ -36,11 +36,12 @@ function draw() {
 }
 
 function tick(now: number) {
-  const delta = Math.min(50, now - last)
+  const delta = last ? Math.min(50, Math.max(0, now - last)) : frameTime
   last = now
   elapsed += delta
   let movement = 0
-  for (let left = delta; left > 0; left -= frameTime) {
+  const steps = Math.max(1, Math.ceil(delta / frameTime))
+  for (let step = 0; step < steps; step += 1) {
     movement = 0
     for (const particle of particles) movement = Math.max(movement, push(particle, elapsed > formationTime ? pointer : null))
   }
@@ -51,7 +52,7 @@ function tick(now: number) {
 
 function wake() {
   if (frame || still || !visible || !particles.length) return
-  last = performance.now()
+  last = 0
   frame = requestAnimationFrame(tick)
 }
 
