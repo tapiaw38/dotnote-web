@@ -42,7 +42,9 @@ The executable isn’t code-signed. If you download it by hand from the releases
 
 Run the same command again to update. Your notes and settings are kept.
 
-To install a specific release on Linux:
+The examples pin the latest published version when GitHub reports it. Replace the version to install a different release. If the version is unavailable, the commands still install the latest release.
+
+On Linux:
 
 <VersionCommand system="linux" />
 

@@ -22,11 +22,13 @@ claude mcp add dotnote --scope user -- dotnote mcp --user-data-dir "C:\Users\you
 codex mcp add dotnote -- dotnote mcp --user-data-dir "C:\Users\you\AppData\Roaming\Dotnote"
 ```
 
-Open Dotnote before you start the agent. Since version 0.5.0, an agent that was already connected recovers by itself when you restart Dotnote or turn the bridge off and on. It has to read a note again before changing it.
+Open Dotnote before you start the agent. Since version 0.5.0, an agent that was already connected can reconnect when you restart Dotnote or turn the bridge off and on. It has to read a note again before changing it. **No agents connected** means no session is active right now; proposals already sent are still available to review.
 
 ## Review a proposal
 
-When an agent proposes something, the sidebar shows it. Open it to see the exact changes line by line, with added lines in green and removed lines in red, then accept or reject it. Changes far apart appear as separate regions.
+When an agent proposes something, choose **Review proposals** in the agent panel. From Dotnote 0.6.2, the panel moves to the bottom of the note list when the sidebar is hidden. In Focus or Distraction free, the editor toolbar shows the pending count, and new proposals can be opened from a dismissible notice. You can also run **Review agent proposals** from Quick Open or press `Ctrl+Shift+A`.
+
+The review shows the exact changes line by line, with added lines in green and removed lines in red. Changes far apart appear as separate regions. Decide whether to accept or reject the proposal.
 
 If the note changed after the agent read it, accepting is refused: your note stays as it is and the proposal waits.
 
@@ -36,7 +38,9 @@ The line by line review needs Dotnote 0.5.0 or later. Earlier versions show the 
 
 When an agent edits a note, or you accept its proposal, the editor shows what it did. Added lines are highlighted in green. Removed lines stay for a moment in red, then disappear, and the colours fade.
 
-If a change is outside the view, it waits for you: a small button says how many there are and takes you to the next one without moving your cursor. Opening a note with pending changes goes straight to the first.
+If a change is outside the view, a small button shows how many changes are waiting and takes you to the next one without moving your cursor. Opening a note with pending changes goes straight to the first.
+
+An amber dot in the note list marks an unread agent change. Click the note to clear it. From Dotnote 0.6.2, this also works when the note is already open.
 
 This needs Dotnote 0.2.0 or later and shows in the Edit and Split views. Changes that arrive through [folder sync](/docs/folder-sync) aren’t highlighted, and pending highlights are cleared when you close Dotnote.
 
@@ -71,6 +75,6 @@ If you trust an agent with a notebook, turn on Direct write and keep proposals a
 
 Since version 0.6.0, it can also create notebooks inside a shared one and attach files of up to 350 KB.
 
-Since version 0.5.0, Direct write only works while proposals are allowed, so turning proposals off leaves agents read-only. What an agent writes this way also appears in its activity in the sidebar.
+Since version 0.5.0, Direct write only works while proposals are allowed, so turning proposals off leaves agents read-only. What an agent writes this way also appears in the agent panel.
 
 If you were editing a note when an agent changed it, your text is saved separately as a “(conflicted copy)”.

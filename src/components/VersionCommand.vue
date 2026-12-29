@@ -5,16 +5,19 @@ import { latestVersion } from './latestVersion'
 const props = defineProps<{ system: 'linux' | 'windows' }>()
 
 const scripts = 'https://raw.githubusercontent.com/tapiaw38/dotnote/main'
-const version = ref('0.1.0')
+const version = ref<string>()
 
-const command = computed(() =>
-  props.system === 'linux'
-    ? `curl -fsSL ${scripts}/install.sh | DOTNOTE_VERSION=${version.value} sh`
-    : `$env:DOTNOTE_VERSION = '${version.value}'\nirm ${scripts}/install.ps1 | iex`,
-)
+const command = computed(() => {
+  if (props.system === 'linux') {
+    const pin = version.value ? `DOTNOTE_VERSION=${version.value} ` : ''
+    return `curl -fsSL ${scripts}/install.sh | ${pin}sh`
+  }
+  const pin = version.value ? `$env:DOTNOTE_VERSION = '${version.value}'\n` : ''
+  return `${pin}irm ${scripts}/install.ps1 | iex`
+})
 
 onMounted(async () => {
-  version.value = (await latestVersion()) ?? version.value
+  version.value = await latestVersion()
 })
 </script>
 

@@ -115,7 +115,7 @@ Turn it on in Preferences. It shares the system clipboard if you want, supports 
 
 ## Focus
 
-`Ctrl+Shift+D` hides everything except the note. Distraction free goes further and hides the controls as well; press `Esc` to come back.
+`Ctrl+Shift+D` hides the sidebar and note list. Distraction free hides more controls; press `Esc` to come back. From Dotnote 0.6.2, both modes still show a toolbar button if [agent proposals are waiting](/docs/agents#review-a-proposal).
 
 ## Notices
 

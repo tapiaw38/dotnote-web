@@ -12,6 +12,7 @@ These are the defaults on Linux and Windows. Change them in Preferences → Keyb
 | `Ctrl+P` | Split view |
 | `Ctrl+/` | Show or hide the sidebar |
 | `Ctrl+Shift+D` | Focus mode |
+| `Ctrl+Shift+A` | Review agent proposals (0.6.2 or later) |
 | `Ctrl+D` | Duplicate the note |
 | `Ctrl+Enter` | Edit the selection with AI |
 | `Ctrl+Shift+J` | Select the next occurrence |
@@ -22,7 +23,7 @@ These are the defaults on Linux and Windows. Change them in Preferences → Keyb
 | `F11` | Full screen |
 | `Ctrl+Q` | Quit |
 
-The two occurrence shortcuts need Dotnote 0.6.0 or later. If you already use one of those combinations for something else, yours is kept and the new command starts without a shortcut. For the rest of the cursor shortcuts, see [Several cursors](/docs/editor#several-cursors).
+The two occurrence shortcuts need Dotnote 0.6.0 or later. If you already use one of those combinations or `Ctrl+Shift+A` for something else, your shortcut is kept and the new command starts without one. For the rest of the cursor shortcuts, see [Several cursors](/docs/editor#several-cursors).
 
 In Vim mode, `Ctrl+D` scrolls half a page instead of duplicating the note, except while you are inserting text.
 
