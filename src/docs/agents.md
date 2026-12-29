@@ -40,6 +40,8 @@ When an agent edits a note, or you accept its proposal, the editor shows what it
 
 If a change is outside the view, a small button shows how many changes are waiting and takes you to the next one without moving your cursor. Opening a note with pending changes goes straight to the first.
 
+While an agent reads or writes a note, the note list marks it with a bar for about nine seconds: teal for reading, amber for writing. From Dotnote 0.6.2 to 0.6.4 the bar lasted under two seconds and could be missed; 0.6.5 restores it.
+
 An amber dot in the note list marks an unread agent change. Click the note to clear it. From Dotnote 0.6.2, this also works when the note is already open.
 
 This needs Dotnote 0.2.0 or later and shows in the Edit and Split views. Changes that arrive through [folder sync](/docs/folder-sync) aren’t highlighted, and pending highlights are cleared when you close Dotnote.

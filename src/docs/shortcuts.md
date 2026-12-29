@@ -25,6 +25,8 @@ These are the defaults on Linux and Windows. Change them in Preferences → Keyb
 
 The two occurrence shortcuts need Dotnote 0.6.0 or later. If you already use one of those combinations or `Ctrl+Shift+A` for something else, your shortcut is kept and the new command starts without one. For the rest of the cursor shortcuts, see [Several cursors](/docs/editor#several-cursors).
 
+[Go to Notebook…](/docs/search#go-to-a-notebook) has no shortcut by default. Give it one in Preferences → Keybindings; this needs Dotnote 0.6.4 or later.
+
 In Vim mode, `Ctrl+D` scrolls half a page instead of duplicating the note, except while you are inserting text.
 
 To open Dotnote or a capture window from any app, see [Quick capture](/docs/capture).

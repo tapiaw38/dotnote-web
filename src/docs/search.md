@@ -34,3 +34,15 @@ Since version 0.6.0, the note list highlights the words you searched for. In a [
 | `@` | headings |
 | `[]` | tasks |
 | `/` | notebooks |
+
+## Go to a notebook
+
+**Go to Notebook…**, in the Navigate menu and in Quick Open, lists only the notebooks, with their path, icon and number of notes. It is the quickest way to change notebook when the sidebar is hidden. Type to filter by name or path, then:
+
+| Press | To |
+| --- | --- |
+| `Enter` | open the notebook in the note list |
+| `Ctrl+Enter` | open it as a [workspace](/docs/organize#workspaces) |
+| `Shift+Enter` | move the open note there |
+
+It has no shortcut by default; you can give it one in Preferences → Keybindings. This needs Dotnote 0.6.4 or later.

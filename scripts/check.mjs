@@ -24,7 +24,7 @@ const watch = (page, path) => {
 }
 
 const release = 'https://api.github.com/repos/tapiaw38/dotnote/releases/latest'
-const releaseFixture = { tag_name: 'v0.6.2' }
+const releaseFixture = { tag_name: 'v0.6.5' }
 const releaseHeaders = { 'access-control-allow-origin': '*' }
 const links = new Set([root])
 for (const path of links) {
@@ -62,7 +62,7 @@ for (const available of [true, false]) {
   await page.goto(`${base}docs/install`)
   await fetched
   const commands = page.locator('pre[tabindex="0"] code')
-  if (available) await page.getByText(/DOTNOTE_VERSION=0\.6\.2/).waitFor()
+  if (available) await page.getByText(/DOTNOTE_VERSION=0\.6\.5/).waitFor()
   const text = await commands.allTextContents()
   if (text.length !== 2 || !text.every((command) => command.includes('DOTNOTE_VERSION') === available))
     fail(`install: incorrect version pin with GitHub ${available ? 'available' : 'unavailable'}`)

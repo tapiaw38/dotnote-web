@@ -10,6 +10,8 @@ Deleting a notebook also deletes the notebooks inside it. Their notes go to Tras
 
 To pick an icon, open the notebook’s menu and select **Choose icon…**. You can search the set or use an emoji. The icon set needs Dotnote 0.6.0 or later.
 
+To move the open note, pick another notebook in the selector above its title, or use [Go to Notebook…](/docs/search#go-to-a-notebook) with `Shift+Enter`. **Unfiled** leaves the note outside every notebook; you find it in All Notes. From Dotnote 0.6.4, the note stays open after the move, even when it leaves the list you are looking at. In earlier versions the editor opened another note of the list, so changing the notebook again moved that other note.
+
 ## Workspaces
 
 To focus on one project, open a notebook’s menu and select **Open as workspace**. The sidebar, the note list, the search and the counters then show only that notebook and the ones inside it. Select **Leave workspace** in the same menu to see everything again.
