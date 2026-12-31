@@ -22,7 +22,7 @@ claude mcp add dotnote --scope user -- dotnote mcp --user-data-dir "C:\Users\you
 codex mcp add dotnote -- dotnote mcp --user-data-dir "C:\Users\you\AppData\Roaming\Dotnote"
 ```
 
-Open Dotnote before you start the agent. Since version 0.5.0, an agent that was already connected can reconnect when you restart Dotnote or turn the bridge off and on. It has to read a note again before changing it. **No agents connected** means no session is active right now; proposals already sent are still available to review.
+Open Dotnote before you start the agent. Since version 0.5.0, an agent that was already connected can reconnect when you restart Dotnote or turn the bridge off and on. It has to read a note again before changing it. **No agents connected** means no session is active right now; proposals already sent are still available to review. In Dotnote 0.7.0 and later, pending note proposals survive a restart. If access wasn’t restored on launch, re-enable the bridge before accepting one. Explicitly disabling the bridge clears pending proposals.
 
 ## Review a proposal
 
@@ -47,6 +47,18 @@ An amber dot in the note list marks an unread agent change. Click the note to cl
 This needs Dotnote 0.2.0 or later and shows in the Edit and Split views. Changes that arrive through [folder sync](/docs/folder-sync) aren’t highlighted, and pending highlights are cleared when you close Dotnote.
 
 To turn this off, open Preferences → Integrations → Agent bridge and clear **Highlight agent changes**. This setting needs Dotnote 0.3.0 or later.
+
+## See where an agent wrote a note
+
+In Dotnote 0.7.0 and later, an agent's new note or text change records its client, project, branch and commit when that information is available. The note list shows the origin of the last agent edit with a short commit hash. Use `repo:` and `branch:` to [filter by origin](/docs/search#filter-the-list). This information stays in Dotnote; it is not written to synced Markdown, exports or published Gists. Dotnote 0.6.5 drops it if it saves a library containing it.
+
+The MCP process reads the repository it started in. If you switch to a different folder or worktree and the client keeps the old MCP process, reconnect from the new directory to get the new origin.
+
+## Leave a handoff for the next session
+
+Use the built-in **Agent session** template and the `session` tag to record what got done, what was verified, what is still open and where to resume. Keep the note in a shared notebook so the next agent can read it before making changes.
+
+Dotnote 0.7.0 exposes `close_session` and `resume_session` as MCP prompts. They are not tools and not every client displays them. If yours doesn’t, ask the agent to leave or read a session handoff in plain language. Normal notebook permissions and proposal approval still apply.
 
 ## What an agent can do
 
@@ -74,6 +86,8 @@ Agents only see the built-in templates unless you turn on **Share custom templat
 ## Direct write
 
 If you trust an agent with a notebook, turn on Direct write and keep proposals allowed. It can then create, edit, move, tag and trash notes in shared notebooks without asking. Edits keep a revision and deletions only go to Trash. Linking a folder still needs your approval.
+
+Save with **Update access** and reconnect the MCP client if it doesn’t list `create_note` or `update_note`. Direct write doesn’t turn proposals into edits: an agent that calls `propose_create_note` or `propose_patch_note` still queues a proposal. Ask it to use the direct tool if that’s what you want.
 
 Since version 0.6.0, it can also create notebooks inside a shared one and attach files of up to 350 KB.
 

@@ -6,6 +6,12 @@ Open the notebook’s menu, choose folder sync and pick a folder. Every Markdown
 
 From then on you can write in Dotnote or in any other editor. Dotnote checks both sides every two seconds.
 
+## See the current Git branch
+
+From Dotnote 0.7.0, if the linked folder is in a Git repository, the sidebar shows the branch next to the notebook. It updates after a branch switch without restarting the app. With a detached HEAD, it shows a short commit hash instead. Paused links and folders outside Git show neither.
+
+This is the branch of the linked folder now, not the [branch recorded when an agent last wrote a note](/docs/agents#see-where-an-agent-wrote-a-note).
+
 ## If both sides change
 
 Dotnote never picks a winner for you. The note is marked as a conflict and both versions are kept. The mark goes away once they match again.

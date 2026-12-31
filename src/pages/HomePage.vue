@@ -10,7 +10,7 @@ import SuggestAnimation from '../components/SuggestAnimation.vue'
 
 useHead({
   title: 'Dotnote · Markdown notes for Linux and Windows',
-  meta: [{ name: 'description', content: 'A Markdown notes app for Linux and Windows that keeps your notes on your computer, syncs with folders and lets agents propose changes you approve.' }],
+  meta: [{ name: 'description', content: 'Local Markdown notes for Linux and Windows, with folder sync, agent proposals, terminal commands and links to your code.' }],
 })
 
 const shots = `${import.meta.env.BASE_URL}shots/`
@@ -54,7 +54,7 @@ const view = ref(views[0].id)
       <div class="head">
         <h2>An agent suggests, you decide</h2>
         <div>
-          <p>Connect Claude Code or Codex over MCP to the notebooks you choose. Their edits show up as proposals, and nothing changes in a note until you accept it.</p>
+          <p>Connect Claude Code or Codex over MCP to the notebooks you choose. By default their edits wait for your approval. Pending proposals survive a restart, and the note list shows which project and branch an agent wrote from.</p>
           <RouterLink to="/docs/agents">Connect an agent</RouterLink>
         </div>
       </div>
@@ -74,9 +74,24 @@ const view = ref(views[0].id)
 
     <section class="feature">
       <div class="head">
+        <h2>Go from a note to the terminal or your editor</h2>
+        <div>
+          <p>On Linux, find notes from the command line and save edits from Neovim without closing it. In the app, click a source link in the preview to open the file at the right line.</p>
+          <RouterLink to="/docs/terminal">See the terminal commands</RouterLink>
+        </div>
+      </div>
+      <dl>
+        <div><dt>Find and read</dt><dd>Filter by notebook, tag or status with <code>dotnote ls</code>. Read formatted Markdown and simple Mermaid flowcharts with <code>dotnote show</code>.</dd></div>
+        <div><dt>Copy a note link</dt><dd>Use <code>dotnote link</code> to send a note address to an agent or <RouterLink to="/docs/links#open-a-note-from-another-app">open it from another app</RouterLink>.</dd></div>
+        <div><dt>Open the code</dt><dd><RouterLink to="/docs/links#open-a-source-file">Click a source link or a code block’s filename</RouterLink> to jump to the cited line in your editor.</dd></div>
+      </dl>
+    </section>
+
+    <section class="feature">
+      <div class="head">
         <h2>Folder sync that keeps your text</h2>
         <div>
-          <p>Link a notebook to any folder of .md files and edit from either side. When something odd happens, nothing is thrown away.</p>
+          <p>Link a notebook to a folder of Markdown files and edit from either side. If the folder is in a Git repository, the sidebar shows its current branch. When both copies change, Dotnote keeps both.</p>
           <RouterLink to="/docs/folder-sync">How folder sync works</RouterLink>
         </div>
       </div>

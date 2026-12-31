@@ -19,7 +19,7 @@ curl -fsSL https://raw.githubusercontent.com/tapiaw38/dotnote/main/install.sh | 
 dotnote
 ```
 
-Dotnote is installed under `~/.local` and added to your launcher. The script never runs `sudo`: if a library is missing, it prints the command for your distribution.
+Dotnote is installed under `~/.local` and added to your launcher. The script never runs `sudo`: if a library is missing, it prints the command for your distribution. For the Linux CLI in Dotnote 0.7.0 and later, see [Terminal commands](/docs/terminal).
 
 ## Windows
 

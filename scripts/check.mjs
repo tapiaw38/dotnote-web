@@ -24,7 +24,7 @@ const watch = (page, path) => {
 }
 
 const release = 'https://api.github.com/repos/tapiaw38/dotnote/releases/latest'
-const releaseFixture = { tag_name: 'v0.6.5' }
+const releaseFixture = { tag_name: 'v0.7.0' }
 const releaseHeaders = { 'access-control-allow-origin': '*' }
 const links = new Set([root])
 for (const path of links) {
@@ -62,7 +62,7 @@ for (const available of [true, false]) {
   await page.goto(`${base}docs/install`)
   await fetched
   const commands = page.locator('pre[tabindex="0"] code')
-  if (available) await page.getByText(/DOTNOTE_VERSION=0\.6\.5/).waitFor()
+  if (available) await commands.filter({ hasText: `DOTNOTE_VERSION=${releaseFixture.tag_name.slice(1)}` }).waitFor()
   const text = await commands.allTextContents()
   if (text.length !== 2 || !text.every((command) => command.includes('DOTNOTE_VERSION') === available))
     fail(`install: incorrect version pin with GitHub ${available ? 'available' : 'unavailable'}`)
@@ -126,7 +126,7 @@ for (const [width, theme] of [320, 375, 1360].flatMap((width) => [[width, 'light
     await page.locator('div.flow').screenshot({ path: join(out, `flow-${width}-${theme}-${time}.png`) })
     for (const name of ['demo', 'suggest', 'live']) await page.locator(`div.${name}`).screenshot({ path: join(out, `${name}-${width}-${theme}-${time}.png`) })
   }
-  for (const name of ['install', 'shortcuts', 'agents', 'data', 'search', 'links', 'export', 'http-api', 'openspec']) {
+  for (const name of ['install', 'terminal', 'shortcuts', 'agents', 'data', 'search', 'links', 'export', 'http-api', 'openspec']) {
     await page.goto(`${base}docs/${name}`)
     await page.screenshot({ path: join(out, `${name}-${width}-${theme}.png`), fullPage: true })
   }

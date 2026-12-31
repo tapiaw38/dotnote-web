@@ -26,7 +26,8 @@ export const docGroups: DocGroup[] = [
   {
     title: 'Connect',
     pages: [
-      { slug: 'folder-sync', title: 'Folder sync', summary: 'Keep a notebook and a folder of Markdown files the same.' },
+      { slug: 'terminal', title: 'Terminal commands', summary: 'Find, edit and link notes from a Linux terminal.' },
+      { slug: 'folder-sync', title: 'Folder sync', summary: 'Sync a notebook with Markdown files and see its Git branch.' },
       { slug: 'agents', title: 'Agents over MCP', summary: 'Let Claude Code, Codex and others read notes and propose changes.' },
       { slug: 'openspec', title: 'Work with OpenSpec', summary: 'Read and edit a change in Dotnote while your agent works on it.' },
       { slug: 'ai', title: 'AI in the editor', summary: 'Optional rewriting and suggestions with your own key.' },

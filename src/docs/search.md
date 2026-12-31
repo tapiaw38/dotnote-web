@@ -14,12 +14,16 @@ Plain words match titles, text and tags. Combine them with filters:
 | `title:plan` | with that word in the title |
 | `is:pinned` | you pinned |
 | `is:unread` | changed by an agent and not opened yet |
+| `repo:gateway` | with that project in their [agent origin](/docs/agents#see-where-an-agent-wrote-a-note) |
+| `branch:main` | with that branch in their agent origin |
 
 Use quotes for phrases, and a minus sign to exclude something:
 
 ```text
 tag:api status:"on hold" -draft
 ```
+
+`repo:` and `branch:` need Dotnote 0.7.0 or later. They match the last recorded [agent origin](/docs/agents#see-where-an-agent-wrote-a-note), not the current branch of a synced folder. Use the same query syntax in [`dotnote ls`](/docs/terminal#find-and-edit-notes).
 
 Since version 0.6.0, the note list highlights the words you searched for. In a [workspace](/docs/organize#workspaces), the search covers only that notebook and the ones inside it.
 

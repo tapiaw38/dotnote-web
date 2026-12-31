@@ -55,7 +55,7 @@ The preview shows them above the code with line numbers and a copy button, which
 
 Code blocks like these, footnotes and coloured alerts in the preview need Dotnote 0.4.0 or later.
 
-Since version 0.6.0, Dotnote suggests languages as you start a block.
+Since version 0.6.0, Dotnote suggests languages as you start a block. From 0.7.0, click a code block’s filename in the preview to [open it in your editor](/docs/links#open-a-source-file) at the specified line.
 
 ## Footnotes
 
