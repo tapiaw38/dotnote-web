@@ -23,3 +23,5 @@
   .prose td code { font-size: 12px; }
 }
 .prose > .figure { margin: 32px 0 8px; }
+.prose > .figure.tint { padding: clamp(18px, 4vw, 32px); border-radius: 18px; overflow: hidden; }
+.prose > .figure.tint::before { opacity: .45; }

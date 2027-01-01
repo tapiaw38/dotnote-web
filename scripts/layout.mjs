@@ -28,7 +28,7 @@ export function tableProblems() {
 }
 
 export function panelProblems() {
-  const windows = '.palette, .paper, .pane, .git, .window, .board'
+  const windows = '.palette, .paper, .pane, .git, .window, .board, .phone, .cloud'
   const problems = new Set()
   const outside = (inner, outer) => inner.left < outer.left - 1 || inner.right > outer.right + 1
   const hidden = (element) => {
@@ -38,7 +38,7 @@ export function panelProblems() {
     }
     return false
   }
-  for (const root of document.querySelectorAll('div.flow, div.demo, div.suggest, div.live, div.spec')) {
+  for (const root of document.querySelectorAll('div.flow, div.demo, div.suggest, div.live, div.spec, div.sync')) {
     const panel = root.closest('.panel') ?? root.parentElement
     const edge = panel.getBoundingClientRect()
     for (const frame of root.querySelectorAll(windows)) {

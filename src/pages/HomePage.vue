@@ -1,9 +1,11 @@
 <script setup lang="ts">
 import { useHead } from '@unhead/vue'
 import { ref } from 'vue'
+import CloudAnimation from '../components/CloudAnimation.vue'
 import FlowAnimation from '../components/FlowAnimation.vue'
 import LogoParticles from '../components/LogoParticles.vue'
 import LiveSync from '../components/LiveSync.vue'
+import PhoneAnimation from '../components/PhoneAnimation.vue'
 import PlanList from '../components/PlanList.vue'
 import PaletteAnimation from '../components/PaletteAnimation.vue'
 import SiteFooter from '../components/SiteFooter.vue'
@@ -57,10 +59,21 @@ const view = ref(views[0].id)
         <div>
           <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan starts when you create your account. Paid plans are coming soon.</p>
           <RouterLink to="/docs/cloud-sync">How Cloud Sync works</RouterLink>
-          <br /><RouterLink to="/docs/android">Dotnote for Android</RouterLink>
         </div>
       </div>
+      <div class="tint panel"><CloudAnimation /></div>
       <PlanList />
+    </section>
+
+    <section class="feature">
+      <div class="head">
+        <h2>Your notes, now on Android</h2>
+        <div>
+          <p><strong>Beta.</strong> Read and write the same Markdown notes on your phone, with or without a connection. An account is only needed to sync.</p>
+          <RouterLink to="/docs/android">Get Dotnote for Android</RouterLink>
+        </div>
+      </div>
+      <div class="tint panel"><PhoneAnimation /></div>
     </section>
 
     <section class="feature">

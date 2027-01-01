@@ -1,8 +1,14 @@
+<script setup>
+import CloudAnimation from '../components/CloudAnimation.vue'
+</script>
+
 # Cloud Sync
 
 Cloud Sync keeps notes and attachments available on your devices. It is an optional free beta. On desktop you need Dotnote 0.8.0 or later. The [Android app](/docs/android) is also in beta.
 
 Notes and attachments are encrypted on your device before upload. The server cannot read titles or content, but it can see identifiers, sizes and dates. Text sent to [Dotnote AI](/docs/ai) is not end-to-end encrypted; the AI service processes it.
+
+<div class="figure tint"><CloudAnimation /></div>
 
 Cloud Sync is different from [Folder sync](/docs/folder-sync), which links a notebook to a local folder of Markdown files.
 

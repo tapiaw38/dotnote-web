@@ -1,6 +1,12 @@
+<script setup>
+import PhoneAnimation from '../components/PhoneAnimation.vue'
+</script>
+
 # Dotnote for Android
 
 Dotnote for Android is a beta for arm64 devices with Android 8.0 or later. Dotnote is not on Google Play yet. There is no iPhone or macOS app.
+
+<div class="figure tint"><PhoneAnimation /></div>
 
 ## Install
 
