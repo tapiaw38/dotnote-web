@@ -1,0 +1,47 @@
+.recovery { --ease: cubic-bezier(.22, 1, .36, 1); --phone-w: 236px; --phone-h: 420px; container: scene / inline-size; }
+p { margin: 0; }
+.stage { display: grid; line-height: 1.5; font-size: 14px; }
+.window { min-width: 0; overflow: hidden; border: 1px solid var(--a-line); border-radius: 12px; background: var(--a-paper); color: var(--a-ink); box-shadow: 0 18px 40px rgb(var(--shade) / .16); }
+.bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--a-line); background: var(--a-side); font-size: 13px; }
+.screens { display: grid; }
+.screens > div { grid-area: 1 / 1; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 12px; min-width: 0; padding: 16px; background: var(--a-paper); }
+.heading { font-weight: 700; font-size: 16px; }
+.hint { color: var(--a-muted); }
+.code { padding: 10px 12px; border: 1px solid var(--a-line); border-radius: 7px; background: var(--a-surface); font: 600 13px/1.7 var(--mono); overflow-wrap: anywhere; }
+.code b { display: inline-block; padding: 0 3px; border-radius: 4px; white-space: nowrap; }
+.field { display: block; height: 38px; margin-top: 4px; padding: 0 12px; overflow: hidden; border: 2px solid var(--a-ring); border-radius: 7px; background: var(--a-surface); font: 600 13px/34px var(--mono); text-overflow: ellipsis; white-space: nowrap; }
+.field span { display: block; overflow: hidden; text-overflow: ellipsis; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.key { position: relative; padding: 6px 13px; border: 1px solid var(--a-line); border-radius: 7px; }
+.main { border-color: transparent; background: var(--a-accent); color: var(--a-accent-ink); font-weight: 650; }
+.pointer { position: absolute; left: 62%; top: 52%; z-index: 3; width: 22px; height: 22px; opacity: 0; transform-origin: 20% 10%; }
+.good { color: #1c9c5a; font-weight: 700; }
+.start { --t: 14s; max-width: 460px; margin-inline: auto; }
+.screens > div { min-height: 318px; }
+.off, .setup { opacity: 0; }
+.done { z-index: 1; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .recovery:has(.pause input:checked) * { animation-play-state: paused !important; }
+  .off, .setup, .done, .pointer, .last, .typed { animation: var(--t) linear infinite; }
+  .off { animation-name: off; }
+  .setup { animation-name: setup; }
+  .done { animation-name: done; }
+  .p1 { animation-name: tap-1; }
+  .p2 { animation-name: tap-2; }
+  .p3 { animation-name: tap-3; }
+  .last { animation-name: last; }
+  .typed { animation-name: typed; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .setup { opacity: 1; z-index: 2; }
+  .last { background: var(--a-hit); }
+}
+@keyframes off { 0%, 13% { opacity: 1; } 14%, 100% { opacity: 0; } }
+@keyframes setup { 0%, 13% { opacity: 0; } 14%, 76% { opacity: 1; } 77%, 100% { opacity: 0; } }
+@keyframes done { 0%, 76% { opacity: 0; } 77%, 97% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes tap-1 { 0%, 5% { opacity: 0; transform: translate(26px, 30px); animation-timing-function: var(--ease); } 9% { opacity: 1; transform: none; } 11% { opacity: 1; transform: scale(.78); } 13% { opacity: 1; transform: none; } 15%, 100% { opacity: 0; transform: none; } }
+@keyframes tap-2 { 0%, 22% { opacity: 0; transform: translate(26px, 30px); animation-timing-function: var(--ease); } 26% { opacity: 1; transform: none; } 28% { opacity: 1; transform: scale(.78); } 30% { opacity: 1; transform: none; } 32%, 100% { opacity: 0; transform: none; } }
+@keyframes tap-3 { 0%, 66% { opacity: 0; transform: translate(26px, 30px); animation-timing-function: var(--ease); } 70% { opacity: 1; transform: none; } 72% { opacity: 1; transform: scale(.78); } 74% { opacity: 1; transform: none; } 76%, 100% { opacity: 0; transform: none; } }
+@keyframes last { 0%, 38% { background: transparent; transform: none; } 42% { background: var(--a-hit); transform: scale(1.18); animation-timing-function: var(--ease); } 48%, 76% { background: var(--a-hit); transform: none; } 78%, 100% { background: transparent; } }
+@keyframes typed { 0%, 50% { clip-path: inset(0 100% 0 0); } 60%, 100% { clip-path: inset(0); } }

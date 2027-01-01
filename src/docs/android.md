@@ -32,7 +32,7 @@ Compare the result with the APK’s SHA-256 checksum in the same release (`dotno
 
 In Preferences, choose **Sign in**. The browser opens: sign in with Google and approve the code shown in Dotnote. An account is optional, but is needed for Cloud Sync.
 
-To join an existing cloud library, sign in with the same account as your other device. In Preferences, open **Data synchronization**, choose **Dotnote Cloud**, enter the complete recovery code and choose **Join**. See [Cloud Sync](/docs/cloud-sync) for first-device setup and recovery.
+To join an existing cloud library, sign in with the same account as your other device. In Preferences, open **Data synchronization**, choose **Dotnote Cloud**, enter the complete recovery code and choose **Join**. See [how to copy the code from your first device](/docs/cloud-sync#add-another-device).
 
 Sync runs on Android only while the app is open. Pull down the note list or choose **Sync now** to sync manually.
 

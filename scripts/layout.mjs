@@ -38,7 +38,7 @@ export function panelProblems() {
     }
     return false
   }
-  for (const root of document.querySelectorAll('div.flow, div.demo, div.suggest, div.live, div.spec, div.sync, div.terminal')) {
+  for (const root of document.querySelectorAll('div.flow, div.demo, div.suggest, div.live, div.spec, div.sync, div.terminal, div.recovery')) {
     const panel = root.closest('.panel') ?? root.parentElement
     const edge = panel.getBoundingClientRect()
     for (const frame of root.querySelectorAll(windows)) {

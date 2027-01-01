@@ -59,7 +59,7 @@ const view = ref(views[0].id)
         <h2>Cloud Sync across devices</h2>
         <div>
           <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan starts when you create your account. Paid plans are coming soon.</p>
-          <RouterLink to="/docs/cloud-sync">How Cloud Sync works</RouterLink>
+          <RouterLink to="/docs/cloud-sync#turn-it-on">Set up Cloud Sync</RouterLink>
         </div>
       </div>
       <div class="tint panel"><CloudAnimation /></div>

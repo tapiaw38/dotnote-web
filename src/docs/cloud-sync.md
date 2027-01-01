@@ -1,5 +1,7 @@
 <script setup>
 import CloudAnimation from '../components/CloudAnimation.vue'
+import SyncJoinAnimation from '../components/SyncJoinAnimation.vue'
+import SyncStartAnimation from '../components/SyncStartAnimation.vue'
 </script>
 
 # Cloud Sync
@@ -16,14 +18,31 @@ Cloud Sync is different from [Folder sync](/docs/folder-sync), which links a not
 
 ## Turn it on
 
-1. [Sign in](/docs/account) on your first device.
-2. On desktop, open **Preferences → Sync** and choose **Turn on**. On Android, open Preferences → Data synchronization and choose **Dotnote Cloud**.
-3. Save the complete recovery code somewhere safe.
-4. Enter only the last group of four characters and choose **Confirm and turn on**.
+Do this once, on your first device.
+
+1. [Sign in](/docs/account).
+2. Open the sync settings:
+   - **Desktop:** choose **Preferences → Sync → Turn on**.
+   - **Android:** choose **Preferences → Data synchronization → Dotnote Cloud**.
+3. Choose **Copy** and save the complete recovery code, for example in a password manager.
+4. In **Last group of the recovery code**, enter only the last four characters.
+5. Choose **Confirm and turn on**.
+
+<div class="figure tint"><SyncStartAnimation /></div>
+
+> **First device: last four characters. Every other device: the complete code.**
 
 ## Add another device
 
-Sign in with the same account. On desktop, open **Preferences → Sync** and choose **Turn on**. On Android, open Preferences → Data synchronization and choose **Dotnote Cloud**. Enter the complete recovery code from the first device and choose **Join**.
+1. On the first device, open the sync settings, choose **Show recovery code** and then **Copy**.
+2. Save the code where your other device can read it. A password manager you use on both is the easiest. You can also type it by hand. Don’t send it by chat or email.
+3. On the other device, [sign in](/docs/account) with the same account.
+4. Open the sync settings:
+   - **Desktop:** choose **Preferences → Sync → Turn on**.
+   - **Android:** choose **Preferences → Data synchronization → Dotnote Cloud**.
+5. Paste the complete code in **Recovery code** and choose **Join**.
+
+<div class="figure tint"><SyncJoinAnimation /></div>
 
 ## Keep your recovery code safe
 
