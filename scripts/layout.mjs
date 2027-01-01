@@ -38,7 +38,7 @@ export function panelProblems() {
     }
     return false
   }
-  for (const root of document.querySelectorAll('div.flow, div.demo, div.suggest, div.live, div.spec, div.sync')) {
+  for (const root of document.querySelectorAll('div.flow, div.demo, div.suggest, div.live, div.spec, div.sync, div.terminal')) {
     const panel = root.closest('.panel') ?? root.parentElement
     const edge = panel.getBoundingClientRect()
     for (const frame of root.querySelectorAll(windows)) {
@@ -60,6 +60,11 @@ export function panelProblems() {
         }
       }
     }
+  }
+  for (const packet of document.querySelectorAll('.wire .packet')) {
+    const [dot, wire] = [packet, packet.parentElement].map((element) => element.getBoundingClientRect())
+    const across = wire.width > wire.height ? dot.top + dot.height / 2 - wire.top - wire.height / 2 : dot.left + dot.width / 2 - wire.left - wire.width / 2
+    if (Math.abs(across) > 2) problems.add(`${packet.closest('.stage').parentElement.className}: the moving dot is ${Math.round(across)}px off its line`)
   }
   for (const line of document.querySelectorAll('.suggest .code')) {
     const size = parseFloat(getComputedStyle(line).fontSize)

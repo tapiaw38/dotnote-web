@@ -1,8 +1,14 @@
+<script setup>
+import TerminalAnimation from '../components/TerminalAnimation.vue'
+</script>
+
 # Use Dotnote from the terminal
 
 Dotnote 0.7.0 adds note commands on **Linux**. Enable them in **Preferences → Integrations → Terminal commands**. They’re off by default: turning them on lets local programs read and change notes in the profile, not just the notebooks shared over MCP. Open Dotnote once to initialize a new profile; after that, the commands work with the window open or closed.
 
 Run `dotnote help` to see the commands, or `dotnote help ls` for one command’s options. To use a different profile, put `--user-data-dir DIR` before the command.
+
+<div class="figure tint"><TerminalAnimation /></div>
 
 ## Find and edit notes
 

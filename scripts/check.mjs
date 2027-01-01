@@ -131,7 +131,7 @@ const seek = (page, time) => page.evaluate((time) => document.getAnimations().fo
 
 for (const width of [320, 375, 390, 1360]) {
   const page = await browser.newPage({ viewport: { width, height: 900 } })
-  for (const path of ['', 'docs/openspec', 'docs/cloud-sync', 'docs/android']) {
+  for (const path of ['', 'docs/openspec', 'docs/cloud-sync', 'docs/android', 'docs/terminal']) {
     await page.goto(base + path)
     await page.evaluate(() => document.fonts.ready)
     const found = new Set()

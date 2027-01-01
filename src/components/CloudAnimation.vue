@@ -48,7 +48,7 @@ const lock = 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v9H5z'
 </template>
 
 <style scoped>
-.sync { --t: 11s; --ease: cubic-bezier(.22, 1, .36, 1); --phone-w: 232px; --phone-h: 372px; container-type: inline-size; }
+.sync { --t: 11s; --ease: cubic-bezier(.22, 1, .36, 1); --phone-w: 232px; --phone-h: 372px; container: scene / inline-size; }
 p { margin: 0; }
 i { font-style: normal; }
 .stage { --dx: 100cqw; --dy: 0px; display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 340px); align-items: center; line-height: 1.5; }
@@ -77,7 +77,7 @@ svg path { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: r
 .cipher span { grid-area: 1 / 1; }
 .cipher span + span { opacity: 0; }
 
-@container (max-width: 820px) {
+@container scene (max-width: 820px) {
   .stage { --dx: 0px; --dy: 100cqh; grid-template-columns: minmax(0, 1fr); justify-items: center; }
   .from { height: 300px; }
   .lane { flex-direction: column; }

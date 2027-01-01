@@ -1,0 +1,92 @@
+.terminal { --t: 15s; --ease: cubic-bezier(.22, 1, .36, 1); container: scene / inline-size; }
+p { margin: 0; }
+i, em { font-style: normal; }
+u { display: inline-block; width: 2.4ch; color: var(--dim); text-decoration: none; }
+.stage { --dx: 100cqw; --dy: 0px; display: grid; grid-template-columns: minmax(0, 1.35fr) 72px minmax(0, 1fr); align-items: center; line-height: 1.5; }
+.window { min-width: 0; overflow: hidden; border: 1px solid var(--a-line); border-radius: 12px; background: var(--a-paper); color: var(--a-ink); box-shadow: 0 18px 40px rgb(var(--shade) / .16); }
+.bar { display: flex; align-items: center; gap: 7px; height: 38px; padding: 0 14px; border-bottom: 1px solid var(--a-line); background: var(--a-side); font-size: .85rem; }
+.tty { --dim: #8d89a8; position: relative; height: 316px; border-color: #2c2648; background: #120f22; color: #e9e6f7; font: 500 .875rem/2.1 var(--mono); }
+.tty .bar { border-color: #2c2648; background: #1c1832; color: var(--dim); font-size: .8rem; }
+.shell { padding: 14px 16px; white-space: nowrap; }
+.prompt { color: #7ee0a8; }
+.row { display: grid; grid-template-columns: 9ch 8ch 9ch minmax(0, 1fr) auto; gap: 1ch; }
+.row b { color: #b0a1ff; font-weight: 500; }
+.row em { color: var(--dim); }
+.next { margin-top: 10px; }
+.type { position: relative; display: inline-block; }
+.txt { display: inline-block; }
+.caret { position: absolute; inset: .4em 0; border-right: 8px solid #b0a1ff; transform: translateX(10px); opacity: 0; }
+.vim { position: absolute; inset: 38px 0 0; padding: 14px 16px; background: #120f22; white-space: nowrap; }
+.vim .hash { color: #82b4ff; }
+.vim .h { color: #ff8ac4; font-weight: 700; }
+.vim .mk { color: #eca97c; }
+.tilde { color: var(--dim); }
+.line { position: absolute; inset: auto 0 32px; display: flex; gap: 12px; height: 30px; background: #1c1832; color: var(--dim); font-size: .8rem; line-height: 30px; }
+.line b { display: grid; padding: 0 12px; background: #b0a1ff; color: #17112f; }
+.line b span { grid-area: 1 / 1; }
+.insert { opacity: 0; }
+.command { position: absolute; inset: auto 16px 1px; }
+
+.wire { position: relative; height: 44px; container-type: size; background: repeating-linear-gradient(90deg, var(--violet) 0 6px, transparent 6px 14px) center / 100% 2px no-repeat; }
+.packet { position: absolute; left: -9px; top: 13px; width: 18px; height: 18px; border-radius: 50%; background: var(--violet); box-shadow: 0 0 0 6px rgb(128 99 239 / .24), 0 0 22px rgb(128 99 239 / .8); opacity: 0; }
+.synced { margin-left: auto; color: var(--a-muted); }
+.note { min-height: 238px; padding: 16px 18px; }
+.title { font: 650 1.2rem var(--body); }
+.meta { display: flex; align-items: center; gap: 6px; margin: 4px 0 12px; font-size: .85rem; color: var(--a-muted); }
+.meta b { padding: 0 8px; border-radius: 99px; background: color-mix(in srgb, #1c9c5a 22%, var(--a-paper)); color: var(--a-ink); font-weight: 500; font-size: .78rem; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: #8f9db5; }
+.code { font: 500 .85rem/2.1 var(--mono); white-space: nowrap; }
+.code .hash { color: var(--a-mark); }
+.code .h { color: var(--a-head); font-weight: 700; }
+.code .mk { color: var(--a-task); }
+.arrived { margin-inline: -6px; padding-inline: 6px; border-radius: 5px; }
+
+@container scene (max-width: 760px) {
+  .stage { --dx: 0px; --dy: 100cqh; grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .window { width: 100%; }
+  .wire { width: 44px; height: 56px; background: repeating-linear-gradient(var(--violet) 0 6px, transparent 6px 14px) center / 2px 100% no-repeat; }
+  .packet { left: 13px; top: -9px; }
+  .note { min-height: 0; }
+}
+@container scene (max-width: 480px) {
+  .tty { font-size: .8rem; }
+  .shell, .vim { padding-inline: 12px; }
+  .row { grid-template-columns: 8ch minmax(0, 1fr) auto; }
+  .extra { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .terminal:has(.pause input:checked) * { animation-play-state: paused !important; }
+  .txt, .caret, .row, .next, .vim, .insert, .normal, .command, .packet, .arrived, .synced { animation: var(--t) linear infinite; }
+  .t1 .txt { animation-name: wipe-1; }
+  .t2 .txt { animation-name: wipe-2; }
+  .t3 .txt { animation-name: wipe-3; }
+  .t1 .caret { animation-name: caret-1; }
+  .t2 .caret { animation-name: caret-2; }
+  .t3 .caret { animation-name: caret-3; }
+  .r1 { animation-name: row-1; }
+  .r2 { animation-name: row-2; }
+  .next { animation-name: next; }
+  .vim { animation-name: vim; }
+  .insert { animation-name: insert; }
+  .normal { animation-name: normal; }
+  .command { animation-name: command; }
+  .packet { animation-name: travel; }
+  .arrived { animation-name: arrive; }
+  .synced { animation-name: synced; }
+}
+@keyframes wipe-1 { 0%, 3% { clip-path: inset(0 100% 0 0); } 13%, 100% { clip-path: inset(0); } }
+@keyframes wipe-2 { 0%, 25% { clip-path: inset(0 100% 0 0); } 36%, 100% { clip-path: inset(0); } }
+@keyframes wipe-3 { 0%, 46% { clip-path: inset(0 100% 0 0); } 62%, 100% { clip-path: inset(0); } }
+@keyframes caret-1 { 0%, 3% { opacity: 1; transform: translateX(calc(8px - 100%)); } 13%, 16% { opacity: 1; transform: translateX(10px); } 16.5%, 100% { opacity: 0; transform: translateX(10px); } }
+@keyframes caret-2 { 0%, 22% { opacity: 0; transform: translateX(calc(8px - 100%)); } 22.5%, 25% { opacity: 1; transform: translateX(calc(8px - 100%)); } 36%, 100% { opacity: 1; transform: translateX(10px); } }
+@keyframes caret-3 { 0%, 42% { opacity: 0; transform: translateX(calc(8px - 100%)); } 42.5%, 46% { opacity: 1; transform: translateX(calc(8px - 100%)); } 62%, 95% { opacity: 1; transform: translateX(10px); } 98%, 100% { opacity: 0; transform: translateX(10px); } }
+@keyframes row-1 { 0%, 16% { opacity: 0; } 17%, 100% { opacity: 1; } }
+@keyframes row-2 { 0%, 17.5% { opacity: 0; } 18.5%, 100% { opacity: 1; } }
+@keyframes next { 0%, 21% { opacity: 0; } 22%, 100% { opacity: 1; } }
+@keyframes vim { 0%, 39% { opacity: 0; } 40%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes insert { 0%, 44% { opacity: 0; } 44.5%, 65% { opacity: 1; } 65.5%, 100% { opacity: 0; } }
+@keyframes normal { 0%, 44% { opacity: 1; } 44.5%, 65% { opacity: 0; } 65.5%, 100% { opacity: 1; } }
+@keyframes command { 0%, 67% { opacity: 0; } 67.5%, 100% { opacity: 1; } }
+@keyframes travel { 0%, 71% { opacity: 0; transform: scale(.4); } 73% { opacity: 1; transform: none; animation-timing-function: ease-in-out; } 79% { opacity: 1; transform: translate(var(--dx), var(--dy)); } 81%, 100% { opacity: 0; transform: translate(var(--dx), var(--dy)) scale(.4); } }
+@keyframes arrive { 0%, 79% { opacity: 0; transform: translateY(8px); background: var(--a-hit); animation-timing-function: var(--ease); } 83%, 89% { opacity: 1; transform: none; background: var(--a-hit); } 93%, 96% { opacity: 1; transform: none; background: transparent; } 99%, 100% { opacity: 0; transform: none; background: transparent; } }
+@keyframes synced { 0%, 79% { opacity: 0; } 83%, 96% { opacity: 1; } 99%, 100% { opacity: 0; } }

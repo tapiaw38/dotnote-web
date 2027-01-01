@@ -10,6 +10,7 @@ import PlanList from '../components/PlanList.vue'
 import PaletteAnimation from '../components/PaletteAnimation.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SuggestAnimation from '../components/SuggestAnimation.vue'
+import TerminalAnimation from '../components/TerminalAnimation.vue'
 
 useHead({
   title: 'Dotnote · Markdown notes for Linux, Windows and Android',
@@ -106,6 +107,7 @@ const view = ref(views[0].id)
           <RouterLink to="/docs/terminal">See the terminal commands</RouterLink>
         </div>
       </div>
+      <div class="tint panel"><TerminalAnimation /></div>
       <dl>
         <div><dt>Find and read</dt><dd>Filter by notebook, tag or status with <code>dotnote ls</code>. Read formatted Markdown and simple Mermaid flowcharts with <code>dotnote show</code>.</dd></div>
         <div><dt>Copy a note link</dt><dd>Use <code>dotnote link</code> to send a note address to an agent or <RouterLink to="/docs/links#open-a-note-from-another-app">open it from another app</RouterLink>.</dd></div>
