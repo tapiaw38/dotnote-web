@@ -1,6 +1,6 @@
 # Your data and backups
 
-Everything is in one folder on your computer. There is no account and no Dotnote server.
+Your local data is in one folder on your computer. An account and [Cloud Sync](/docs/cloud-sync) are optional.
 
 | System | Folder |
 | --- | --- |
@@ -21,6 +21,8 @@ Notes, notebooks, tags, revisions and Trash live in `library.sqlite`, a regular 
 
 Only when you use a feature that needs it:
 
+- **Cloud Sync:** encrypted notes and attachments are uploaded; the server can see identifiers, sizes and dates, but not titles or content.
+- **Account:** signing in uses Dotnote Cloud and Google.
 - **AI:** the text described in [AI in the editor](/docs/ai) goes to the provider you chose.
 - **Publishing:** the note goes to GitHub.
 - **Web images:** the image’s site gets a request after you allow it.
@@ -33,7 +35,7 @@ Save a backup from Library & backups, or choose a folder for automatic ones. The
 
 Restoring checks the backup before replacing anything and keeps a recovery copy of the library you had.
 
-> Dotnote doesn’t sync between computers. A backup folder inside a cloud drive protects your notes, but it isn’t two-way sync.
+> [Cloud Sync](/docs/cloud-sync) can sync between devices. A backup folder inside a cloud drive protects your notes, but it isn’t two-way sync.
 
 ## If the library won’t open
 

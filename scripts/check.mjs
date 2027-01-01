@@ -126,7 +126,7 @@ for (const [width, theme] of [320, 375, 1360].flatMap((width) => [[width, 'light
     await page.locator('div.flow').screenshot({ path: join(out, `flow-${width}-${theme}-${time}.png`) })
     for (const name of ['demo', 'suggest', 'live']) await page.locator(`div.${name}`).screenshot({ path: join(out, `${name}-${width}-${theme}-${time}.png`) })
   }
-  for (const name of ['install', 'terminal', 'shortcuts', 'agents', 'data', 'search', 'links', 'export', 'http-api', 'openspec']) {
+  for (const name of ['install', 'terminal', 'shortcuts', 'agents', 'data', 'search', 'links', 'export', 'http-api', 'openspec', 'cloud-sync', 'account', 'android']) {
     await page.goto(`${base}docs/${name}`)
     await page.screenshot({ path: join(out, `${name}-${width}-${theme}.png`), fullPage: true })
   }

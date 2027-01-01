@@ -1,8 +1,10 @@
 # AI in the editor
 
-This is optional, and off until you add a key. Dotnote works with Anthropic, OpenAI and any provider with an OpenAI-compatible API, including one running on your own computer.
+AI is optional. Choose Dotnote AI to use it without your own API key, or use Anthropic, OpenAI or a provider with an OpenAI-compatible API, including one running on your own computer.
 
-Add a provider in Preferences → Integrations. Your key is stored in the system keyring (Credential Manager on Windows), not in a file.
+In Preferences → Integrations, choose a provider and select **Save & use**. Dotnote AI requires a [Dotnote account](/docs/account); it is in free beta. On Android, open **AI provider** in Preferences. If you use your own key, it is stored in the system keyring (Credential Manager on Windows), not in a file.
+
+Text sent to Dotnote AI is not end-to-end encrypted: the AI service processes it. This is separate from [Cloud Sync](/docs/cloud-sync) encryption.
 
 ## Rewrite a selection
 

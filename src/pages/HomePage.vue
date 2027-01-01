@@ -52,6 +52,17 @@ const view = ref(views[0].id)
   <div class="wrap">
     <section class="feature">
       <div class="head">
+        <h2>Cloud Sync across devices</h2>
+        <div>
+          <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan includes 250 MB of Cloud Sync and USD 2.00 of Dotnote AI for one month from account creation. Paid plans are coming soon. The Android APK and desktop release with Cloud Sync are not published yet.</p>
+          <RouterLink to="/docs/cloud-sync">How Cloud Sync works</RouterLink>
+          <br /><RouterLink to="/docs/android">Dotnote for Android</RouterLink>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature">
+      <div class="head">
         <h2>An agent suggests, you decide</h2>
         <div>
           <p>Connect Claude Code or Codex over MCP to the notebooks you choose. By default their edits wait for your approval. Pending proposals survive a restart, and the note list shows which project and branch an agent wrote from.</p>
@@ -111,7 +122,7 @@ const view = ref(views[0].id)
       </section>
       <section class="half">
         <h2>A next sentence, if you want one</h2>
-        <p>Pause after typing or erasing, or start a new line, and a suggestion appears in grey. Use your own key or a compatible model on your computer. It’s off until you turn it on.</p>
+        <p>Pause after typing or erasing, or start a new line, and a suggestion appears in grey. Use Dotnote AI, your own key or a compatible model on your computer. It’s off until you turn it on.</p>
         <RouterLink to="/docs/ai">Set up AI</RouterLink>
         <div class="tint panel"><SuggestAnimation /></div>
       </section>
@@ -128,10 +139,13 @@ const view = ref(views[0].id)
       <table>
         <thead><tr><th scope="col">When you</th><th scope="col">Sent</th><th scope="col">To</th></tr></thead>
         <tbody>
+          <tr><td>Use Cloud Sync</td><td data-label="Sent">Encrypted notes and attachments, identifiers, sizes and dates</td><td data-label="To">Dotnote Cloud</td></tr>
+          <tr><td>Sign in</td><td data-label="Sent">Account sign-in details</td><td data-label="To">Dotnote Cloud and Google</td></tr>
           <tr><td>Rewrite text with AI</td><td data-label="Sent">Your selection and instruction</td><td data-label="To">The provider you set up</td></tr>
           <tr><td>Turn on AI suggestions</td><td data-label="Sent">Text near the cursor, title and heading</td><td data-label="To">The provider you set up</td></tr>
           <tr><td>Publish a note</td><td data-label="Sent">That note</td><td data-label="To">GitHub, as a Gist</td></tr>
           <tr><td>Allow a web image</td><td data-label="Sent">A request for the image</td><td data-label="To">The site that hosts it</td></tr>
+          <tr><td>Use a pasted address</td><td data-label="Sent">A request for the page</td><td data-label="To">The site that hosts it</td></tr>
           <tr><td>Connect an agent</td><td data-label="Sent">The shared notes it reads</td><td data-label="To">The service the agent uses</td></tr>
         </tbody>
       </table>

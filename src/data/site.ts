@@ -10,6 +10,8 @@ export const docGroups: DocGroup[] = [
     title: 'Start',
     pages: [
       { slug: 'install', title: 'Install', summary: 'Install Dotnote on Linux or Windows with one command.' },
+      { slug: 'android', title: 'Android', summary: 'Install the Android beta and join Cloud Sync.' },
+      { slug: 'account', title: 'Your account', summary: 'Sign in and see the Free plan limits.' },
       { slug: 'organize', title: 'Organize notes', summary: 'Notebooks, statuses, tags, pins, revisions and Trash.' },
       { slug: 'shortcuts', title: 'Keyboard shortcuts', summary: 'The default keys and how to change them.' },
     ],
@@ -27,10 +29,11 @@ export const docGroups: DocGroup[] = [
     title: 'Connect',
     pages: [
       { slug: 'terminal', title: 'Terminal commands', summary: 'Find, edit and link notes from a Linux terminal.' },
+      { slug: 'cloud-sync', title: 'Cloud Sync', summary: 'Keep encrypted notes available across devices.' },
       { slug: 'folder-sync', title: 'Folder sync', summary: 'Sync a notebook with Markdown files and see its Git branch.' },
       { slug: 'agents', title: 'Agents over MCP', summary: 'Let Claude Code, Codex and others read notes and propose changes.' },
       { slug: 'openspec', title: 'Work with OpenSpec', summary: 'Read and edit a change in Dotnote while your agent works on it.' },
-      { slug: 'ai', title: 'AI in the editor', summary: 'Optional rewriting and suggestions with your own key.' },
+      { slug: 'ai', title: 'AI in the editor', summary: 'Optional rewriting and suggestions with Dotnote AI or your own key.' },
       { slug: 'http-api', title: 'Local HTTP API', summary: 'Script your notes from this computer.' },
     ],
   },

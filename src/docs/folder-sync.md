@@ -6,6 +6,8 @@ Open the notebook’s menu, choose folder sync and pick a folder. Every Markdown
 
 From then on you can write in Dotnote or in any other editor. Dotnote checks both sides every two seconds.
 
+Folder sync links to a local folder. [Cloud Sync](/docs/cloud-sync) is separate: it keeps encrypted notes available across devices.
+
 ## See the current Git branch
 
 From Dotnote 0.7.0, if the linked folder is in a Git repository, the sidebar shows the branch next to the notebook. It updates after a branch switch without restarting the app. With a detached HEAD, it shows a short commit hash instead. Paused links and folders outside Git show neither.
