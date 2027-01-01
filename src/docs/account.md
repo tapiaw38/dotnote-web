@@ -12,7 +12,7 @@ On desktop, open **Preferences → Profile → Sign in**. On Android, open Prefe
 
 On desktop, open **Preferences → Profile → Sign out**. On Android, choose **Sign out** in Preferences. Notes on this device remain available.
 
-You can also open the [account dashboard](https://app.dotnoteapp.com) in your browser.
+You can also open the [account dashboard](https://cloud.dotnoteapp.com) in your browser.
 
 ## Free plan
 
