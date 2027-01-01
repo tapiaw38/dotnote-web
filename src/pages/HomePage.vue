@@ -54,7 +54,7 @@ const view = ref(views[0].id)
       <div class="head">
         <h2>Cloud Sync across devices</h2>
         <div>
-          <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan includes 250 MB of Cloud Sync and USD 2.00 of Dotnote AI for one month from account creation. Paid plans are coming soon. The Android APK and desktop release with Cloud Sync are not published yet.</p>
+          <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan includes 250 MB of Cloud Sync and USD 2.00 of Dotnote AI for one month from account creation. Paid plans are coming soon.</p>
           <RouterLink to="/docs/cloud-sync">How Cloud Sync works</RouterLink>
           <br /><RouterLink to="/docs/android">Dotnote for Android</RouterLink>
         </div>

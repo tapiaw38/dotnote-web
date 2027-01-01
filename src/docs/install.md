@@ -6,7 +6,7 @@ import VersionCommand from '../components/VersionCommand.vue'
 
 Dotnote runs on Linux and Windows. One command downloads the [latest release](https://github.com/tapiaw38/dotnote/releases/latest), verifies its SHA-256 checksum and installs it for your user.
 
-For the Android beta, see [Dotnote for Android](/docs/android). The final APK is not published yet. There is no iPhone or macOS app.
+For the Android beta, see [Dotnote for Android](/docs/android). There is no iPhone or macOS app.
 
 ## Linux
 

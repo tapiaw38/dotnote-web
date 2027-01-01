@@ -2,7 +2,7 @@
 
 An account is optional. Without one, Dotnote continues to work and your notes stay on your device. An account is needed for [Cloud Sync](/docs/cloud-sync) and [Dotnote AI](/docs/ai).
 
-The desktop release with Cloud Sync is not published yet; it will be the release after 0.7.1. The [Android app](/docs/android) is also in beta.
+On desktop you need Dotnote 0.8.0 or later. The [Android app](/docs/android) is in beta.
 
 ## Sign in
 

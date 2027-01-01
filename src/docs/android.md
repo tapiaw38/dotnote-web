@@ -1,26 +1,26 @@
 # Dotnote for Android
 
-Dotnote for Android is a beta for arm64 devices. The final APK is not published yet, and Dotnote is not on Google Play. There is no iPhone or macOS app.
+Dotnote for Android is a beta for arm64 devices with Android 8.0 or later. Dotnote is not on Google Play yet. There is no iPhone or macOS app.
 
 ## Install
 
-When the APK is published, download it from [GitHub Releases](https://github.com/tapiaw38/dotnote/releases). Verify its SHA-256 checksum against the checksum published with that release before opening it. Android will ask you to allow installation from the source you used to download the APK.
+Download `dotnote-android-0.1.0.apk` from the [Android beta release](https://github.com/tapiaw38/dotnote/releases/tag/android-v0.1.0). Verify its SHA-256 checksum against the checksum published with that release before opening it. Android will ask you to allow installation from the source you used to download the APK.
 
 ## Verify SHA-256
 
-On Linux, calculate the downloaded APK’s checksum, replacing the filename with the one you downloaded:
+On Linux, calculate the downloaded APK’s checksum, from the folder where you saved it:
 
 ```sh
-sha256sum path/to/dotnote.apk
+sha256sum dotnote-android-0.1.0.apk
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 path\to\dotnote.apk
+Get-FileHash -Algorithm SHA256 dotnote-android-0.1.0.apk
 ```
 
-Compare the result with the APK’s SHA-256 checksum in the same release. If they do not match, do not install it.
+Compare the result with the APK’s SHA-256 checksum in the same release (`dotnote-android-0.1.0.apk.sha256`). If they do not match, do not install it.
 
 ## Sign in and join Sync
 

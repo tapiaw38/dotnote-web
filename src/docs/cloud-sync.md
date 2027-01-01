@@ -1,10 +1,12 @@
 # Cloud Sync
 
-Cloud Sync keeps notes and attachments available on your devices. It is an optional free beta. The desktop release with Cloud Sync is not published yet; it will be the release after 0.7.1. The [Android app](/docs/android) is also in beta.
+Cloud Sync keeps notes and attachments available on your devices. It is an optional free beta. On desktop you need Dotnote 0.8.0 or later. The [Android app](/docs/android) is also in beta.
 
 Notes and attachments are encrypted on your device before upload. The server cannot read titles or content, but it can see identifiers, sizes and dates. Text sent to [Dotnote AI](/docs/ai) is not end-to-end encrypted; the AI service processes it.
 
 Cloud Sync is different from [Folder sync](/docs/folder-sync), which links a notebook to a local folder of Markdown files.
+
+> Save a backup before updating from 0.7.1 or earlier. Once Dotnote 0.8.0 opens your library, older versions cannot open it. See [Your data and backups](/docs/data).
 
 ## Turn it on
 
