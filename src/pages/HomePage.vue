@@ -4,6 +4,7 @@ import { ref } from 'vue'
 import FlowAnimation from '../components/FlowAnimation.vue'
 import LogoParticles from '../components/LogoParticles.vue'
 import LiveSync from '../components/LiveSync.vue'
+import PlanList from '../components/PlanList.vue'
 import PaletteAnimation from '../components/PaletteAnimation.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import SuggestAnimation from '../components/SuggestAnimation.vue'
@@ -54,11 +55,12 @@ const view = ref(views[0].id)
       <div class="head">
         <h2>Cloud Sync across devices</h2>
         <div>
-          <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan includes 250 MB of Cloud Sync and USD 2.00 of Dotnote AI for one month from account creation. Paid plans are coming soon.</p>
+          <p><strong>Free beta.</strong> Sync encrypted notes and attachments across devices, including Android. The Free plan starts when you create your account. Paid plans are coming soon.</p>
           <RouterLink to="/docs/cloud-sync">How Cloud Sync works</RouterLink>
           <br /><RouterLink to="/docs/android">Dotnote for Android</RouterLink>
         </div>
       </div>
+      <PlanList />
     </section>
 
     <section class="feature">

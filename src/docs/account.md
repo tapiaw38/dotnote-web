@@ -1,3 +1,7 @@
+<script setup lang="ts">
+import PlanList from '../components/PlanList.vue'
+</script>
+
 # Your Dotnote account
 
 An account is optional. Without one, Dotnote continues to work and your notes stay on your device. An account is needed for [Cloud Sync](/docs/cloud-sync) and [Dotnote AI](/docs/ai).
@@ -14,8 +18,10 @@ On desktop, open **Preferences → Profile → Sign out**. On Android, choose **
 
 You can also open the [account dashboard](https://cloud.dotnoteapp.com) in your browser.
 
-## Free plan
+## Plans
 
-Cloud Sync and Dotnote AI are in free beta. The Free plan includes 250 MB of Cloud Sync storage and USD 2.00 of Dotnote AI for one month from account creation. Profile shows your storage usage and remaining AI balance.
+Cloud Sync and Dotnote AI are in free beta. The Free plan starts when you create your account and lasts one month. Profile shows your storage usage and remaining AI balance.
+
+<PlanList />
 
 When the Cloud Sync trial ends, sync pauses. Your local notes remain available. Paid plans are coming soon.

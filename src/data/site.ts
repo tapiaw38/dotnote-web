@@ -12,7 +12,7 @@ export const docGroups: DocGroup[] = [
     pages: [
       { slug: 'install', title: 'Install', summary: 'Install Dotnote on Linux or Windows with one command.' },
       { slug: 'android', title: 'Android', summary: 'Install the Android beta and join Cloud Sync.' },
-      { slug: 'account', title: 'Your account', summary: 'Sign in and see the Free plan limits.' },
+      { slug: 'account', title: 'Your account', summary: 'Sign in and see what each plan includes.' },
       { slug: 'organize', title: 'Organize notes', summary: 'Notebooks, statuses, tags, pins, revisions and Trash.' },
       { slug: 'shortcuts', title: 'Keyboard shortcuts', summary: 'The default keys and how to change them.' },
     ],

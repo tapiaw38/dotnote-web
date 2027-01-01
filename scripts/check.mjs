@@ -12,9 +12,25 @@ const cache = join(homedir(), '.cache/ms-playwright')
 const executablePath = process.env.CHROME ?? readdirSync(cache).filter((name) => /^chromium-\d+$/.test(name)).sort().reverse().map((name) => join(cache, name, 'chrome-linux64/chrome')).find(existsSync)
 const { base: root, build } = await resolveConfig({}, 'build')
 const server = await serve(build.outDir, root)
+const releaseHeaders = { 'access-control-allow-origin': '*' }
+const plans = 'https://api.dotnoteapp.com/plans'
+const plansFixture = { data: [
+  { id: 'free', name: 'Free', entitlements: ['sync', 'ai'], price_usd_micro: 0, storage_quota_bytes: 262144000, ai_allowance_micro_usd: 2000000 },
+  { id: 'sync', name: 'Cloud Sync', entitlements: ['sync'], price_usd_micro: 4000000, storage_quota_bytes: 10737418240, ai_allowance_micro_usd: 0 },
+  { id: 'ai', name: 'Dotnote AI', entitlements: ['ai'], price_usd_micro: 4000000, storage_quota_bytes: 0, ai_allowance_micro_usd: 4000000 },
+  { id: 'combo', name: 'Sync + AI', entitlements: ['sync', 'ai'], price_usd_micro: 7000000, storage_quota_bytes: 10737418240, ai_allowance_micro_usd: 4000000 },
+] }
 const origin = `http://127.0.0.1:${server.address().port}`
 const base = origin + root
-const browser = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
+const chrome = await chromium.launch({ executablePath, args: ['--no-sandbox'] })
+const browser = {
+  newPage: async (options) => {
+    const page = await chrome.newPage(options)
+    await page.route(plans, (route) => route.fulfill({ json: plansFixture, headers: releaseHeaders }))
+    return page
+  },
+  close: () => chrome.close(),
+}
 let problems = 0
 const fail = (text) => { problems += 1; console.log('FAIL', text) }
 
@@ -25,7 +41,6 @@ const watch = (page, path) => {
 
 const release = 'https://api.github.com/repos/tapiaw38/dotnote/releases/latest'
 const releaseFixture = { tag_name: 'v0.7.0' }
-const releaseHeaders = { 'access-control-allow-origin': '*' }
 const links = new Set([root])
 for (const path of links) {
   const page = await browser.newPage()
@@ -66,6 +81,21 @@ for (const available of [true, false]) {
   const text = await commands.allTextContents()
   if (text.length !== 2 || !text.every((command) => command.includes('DOTNOTE_VERSION') === available))
     fail(`install: incorrect version pin with GitHub ${available ? 'available' : 'unavailable'}`)
+  await page.close()
+}
+
+for (const [name, answer, expected] of [
+  ['available', { json: plansFixture, headers: releaseHeaders }, ['250 MB of Cloud Sync', '10 GB of Cloud Sync', 'USD 7.00 a month', 'Free for one month']],
+  ['unavailable', { status: 503, headers: releaseHeaders }, ['could not be loaded']],
+]) {
+  const page = await browser.newPage()
+  await page.route(plans, (route) => route.fulfill(answer))
+  for (const path of ['', 'docs/account']) {
+    await page.goto(base + path)
+    await page.locator('.plans', { hasText: expected[0] }).waitFor()
+    const text = await page.locator('.plans').innerText()
+    expected.filter((part) => !text.includes(part)).forEach((part) => fail(`${path || 'home'}: plans ${name}, missing ${part}`))
+  }
   await page.close()
 }
 
