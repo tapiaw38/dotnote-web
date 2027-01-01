@@ -26,6 +26,8 @@ Use the same value for `build`, `check` and `preview`. In code, build URLs to fi
 
 `.github/workflows/pages.yml` builds and publishes to GitHub Pages on every push to `main`, and on demand. It takes `BASE_PATH` from the Pages settings. Before the first run, set **Settings → Pages → Source** to **GitHub Actions**.
 
+Cloudflare Workers serves the same `dist/` as static assets (`wrangler.jsonc`). The build command is `npm run build` with `BASE_PATH` unset, then `npx wrangler deploy`. Do not add `@cloudflare/vite-plugin`: this site is pre-rendered, and Wrangler fails if it tries to rewrite `vite.config.ts`.
+
 ## Notes
 
 - Documentation pages are Markdown files in `src/docs`. Add new ones to `src/data/site.ts`.
