@@ -60,8 +60,8 @@ watch(() => route.path, () => menu.value?.removeAttribute('open'))
 .toc p { margin-bottom: 6px; font: 700 15px var(--display); }
 .toc a { display: block; padding: 3px 0; color: var(--ink-soft); text-decoration: none; }
 .toc a:hover { color: var(--violet); text-decoration: underline; }
-.pager { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 16px; }
-.pager a { font-weight: 650; color: var(--violet); }
+.pager { display: flex; flex-wrap: wrap; gap: 0 28px; margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-size: 16px; }
+.pager a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; color: var(--violet); }
 .pager .soft { font-weight: 500; color: var(--ink-soft); }
 .next { margin-left: auto; }
 @media (max-width: 1020px) { .docs { grid-template-columns: 190px minmax(0, 1fr); gap: 48px; } .toc { display: none; } }

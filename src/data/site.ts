@@ -1,4 +1,5 @@
 export const repository = 'https://github.com/tapiaw38/dotnote'
+export const cloud = 'https://cloud.dotnoteapp.com'
 export const support = 'https://cafecito.app/dotnote'
 export const sponsor = 'https://github.com/sponsors/tapiaw38'
 

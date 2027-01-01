@@ -9,8 +9,8 @@ import SiteFooter from '../components/SiteFooter.vue'
 import SuggestAnimation from '../components/SuggestAnimation.vue'
 
 useHead({
-  title: 'Dotnote · Markdown notes for Linux and Windows',
-  meta: [{ name: 'description', content: 'Local Markdown notes for Linux and Windows, with folder sync, agent proposals, terminal commands and links to your code.' }],
+  title: 'Dotnote · Markdown notes for Linux, Windows and Android',
+  meta: [{ name: 'description', content: 'Local Markdown notes for Linux and Windows, with an Android beta, encrypted Cloud Sync, folder sync, agent proposals, terminal commands and links to your code.' }],
 })
 
 const shots = `${import.meta.env.BASE_URL}shots/`
@@ -31,10 +31,10 @@ const view = ref(views[0].id)
         <LogoParticles class="mark" />
       </div>
       <div class="intro">
-        <p>Dotnote is a notes app for Linux and Windows. Write in a quick editor, link a notebook to a folder, and review any change an agent proposes before it lands.</p>
+        <p>Dotnote is a notes app for Linux and Windows, with a beta for Android. Write in a quick editor, link a notebook to a folder, and review any change an agent proposes before it lands.</p>
         <div class="actions">
           <RouterLink to="/docs/install" class="button">Install Dotnote</RouterLink>
-          <RouterLink to="/docs">Read the docs</RouterLink>
+          <RouterLink to="/docs/android" class="button second">Get the Android beta</RouterLink>
         </div>
       </div>
       <div class="views" role="group" aria-label="Editor view shown in the image">
@@ -179,8 +179,9 @@ const view = ref(views[0].id)
 h1 { position: relative; z-index: 1; max-width: 15ch; font-size: clamp(42px, 7.2vw, 88px); font-weight: 760; letter-spacing: -.038em; line-height: .98; }
 .intro { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 28px 64px; align-items: end; margin-top: clamp(24px, 3vw, 38px); }
 .intro p { max-width: 50ch; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.5; color: var(--ink-body); }
-.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
-.actions a:not(.button) { font-weight: 600; }
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.second { background: none; color: var(--violet); box-shadow: inset 0 0 0 2px var(--violet); }
+.second:hover { background: var(--violet); color: var(--on-violet); }
 .views { display: flex; width: max-content; margin: clamp(32px, 4vw, 48px) auto 16px; padding: 4px; gap: 2px; border-radius: 99px; background: var(--paper); box-shadow: 0 4px 16px rgb(var(--shade) / .1); }
 .views button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: none; color: var(--ink-body); font: 600 16px var(--body); cursor: pointer; transition: background-color .2s, color .2s; }
 .views button:hover { color: var(--violet); }
@@ -233,6 +234,8 @@ td:first-child { font-weight: 650; color: var(--ink); }
 }
 @media (max-width: 600px) {
   .panel { margin-inline: -8px; border-radius: 18px; }
+  .half .panel { width: calc(100% + 16px); }
+  .head a, .half > a, .install p + a { margin-top: 4px; padding-block: 9px; }
   .view { min-width: 0; }
   .picture img { width: 200%; max-width: none; margin-left: -70%; }
   thead { position: absolute; clip-path: inset(50%); }

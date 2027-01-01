@@ -11,8 +11,9 @@ import { repository, sponsor, support } from '../data/site'
 
 <style scoped>
 footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-block: 28px; border-top: 1px solid var(--line); font-size: 15px; color: var(--ink-soft); }
-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; }
-.coffee, .sponsor { min-height: 40px; padding: 0 18px; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+nav a { display: inline-flex; align-items: center; min-height: 44px; }
+.coffee, .sponsor { min-height: 44px; padding: 0 18px; }
 .coffee { color: var(--on-violet); }
 .sponsor, .sponsor:hover { background: none; box-shadow: inset 0 0 0 1.5px var(--violet); color: inherit; }
 .sponsor:hover { color: var(--violet); }
