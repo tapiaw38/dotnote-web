@@ -21,7 +21,7 @@ Notes, notebooks, tags, revisions and Trash live in `library.sqlite`, a regular 
 
 Only when you use a feature that needs it:
 
-- **Cloud Sync:** encrypted notes and attachments are uploaded; the server can see identifiers, sizes and dates, but not titles or content.
+- **Cloud Sync:** encrypted notes and attachments are uploaded; the server can see identifiers, sizes, dates and which encrypted files are unused, but not titles or content.
 - **Account:** signing in uses Dotnote Cloud and Google.
 - **AI:** the text described in [AI in the editor](/docs/ai) goes to the provider you chose.
 - **Publishing:** the note goes to GitHub.

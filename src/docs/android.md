@@ -1,4 +1,5 @@
 <script setup>
+import AndroidDownload from '../components/AndroidDownload.vue'
 import PhoneAnimation from '../components/PhoneAnimation.vue'
 </script>
 
@@ -10,23 +11,27 @@ Dotnote for Android is a beta for arm64 devices with Android 8.0 or later. Dotno
 
 ## Install
 
-Download `dotnote-android-0.1.0.apk` from the [Android beta release](https://github.com/tapiaw38/dotnote/releases/tag/android-v0.1.0). Verify its SHA-256 checksum against the checksum published with that release before opening it. Android will ask you to allow installation from the source you used to download the APK.
+<AndroidDownload />
+
+Verify its SHA-256 checksum against the checksum published with that release before opening it. Android will ask you to allow installation from the source you used to download the APK.
+
+Use Dotnote 0.8.1 or later on your computer: earlier versions cannot download photos compressed on the phone.
 
 ## Verify SHA-256
 
 On Linux, calculate the downloaded APK’s checksum, from the folder where you saved it:
 
 ```sh
-sha256sum dotnote-android-0.1.0.apk
+sha256sum dotnote-android-*.apk
 ```
 
 On Windows, in PowerShell:
 
 ```powershell
-Get-FileHash -Algorithm SHA256 dotnote-android-0.1.0.apk
+Get-FileHash -Algorithm SHA256 dotnote-android-*.apk
 ```
 
-Compare the result with the APK’s SHA-256 checksum in the same release (`dotnote-android-0.1.0.apk.sha256`). If they do not match, do not install it.
+Compare the result with the APK’s SHA-256 checksum in the same release (the file ending in `.apk.sha256`). If they do not match, do not install it.
 
 ## Sign in and join Sync
 
@@ -38,4 +43,4 @@ Sync runs on Android only while the app is open. Pull down the note list or choo
 
 ## Update
 
-When a newer APK is available, get it from [GitHub Releases](https://github.com/tapiaw38/dotnote/releases), verify its SHA-256 checksum against the release checksum and install it.
+The [download link](#install) always points to the newest APK. Verify its SHA-256 checksum and install it over the version you have: your notes stay on the phone.

@@ -40,4 +40,4 @@ Press `Ctrl+T` to start a note from a template. Dotnote comes with a set for spe
 
 ## Revisions and Trash
 
-Dotnote keeps the last 20 revisions of each note. Open a note’s revision history to look at an older version or bring it back. Since version 0.6.0, a revision shows what changed compared with the current note; select **Show full text** to read it whole. Notes in Trash stay there until you delete them for good.
+Dotnote keeps the last 20 revisions of each note. Open a note’s revision history to look at an older version or bring it back. Since version 0.6.0, a revision shows what changed compared with the current note; select **Show full text** to read it whole. Since version 0.8.1, notes in Trash are deleted after 30 days. For notes that were already there, the 30 days start when you update.

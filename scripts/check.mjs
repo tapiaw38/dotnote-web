@@ -27,6 +27,7 @@ const browser = {
   newPage: async (options) => {
     const page = await chrome.newPage(options)
     await page.route(plans, (route) => route.fulfill({ json: plansFixture, headers: releaseHeaders }))
+    await page.route(releases, (route) => route.fulfill({ json: releasesFixture, headers: releaseHeaders }))
     return page
   },
   close: () => chrome.close(),
@@ -41,6 +42,9 @@ const watch = (page, path) => {
 
 const release = 'https://api.github.com/repos/tapiaw38/dotnote/releases/latest'
 const releaseFixture = { tag_name: 'v0.7.0' }
+const releases = 'https://api.github.com/repos/tapiaw38/dotnote/releases?per_page=100'
+const apkRelease = (version, draft = false) => ({ tag_name: `android-v${version}`, draft, html_url: `https://github.com/tapiaw38/dotnote/releases/tag/android-v${version}`, assets: [`dotnote-android-${version}.apk.sha256`, `dotnote-android-${version}.apk`].map((name) => ({ name, browser_download_url: `https://github.com/tapiaw38/dotnote/releases/download/android-v${version}/${name}` })) })
+const releasesFixture = [{ ...releaseFixture, draft: false, html_url: '', assets: [] }, apkRelease('9.9.9', true), apkRelease('0.3.0'), apkRelease('0.2.0')]
 const links = new Set([root])
 for (const path of links) {
   const page = await browser.newPage()
@@ -81,6 +85,21 @@ for (const available of [true, false]) {
   const text = await commands.allTextContents()
   if (text.length !== 2 || !text.every((command) => command.includes('DOTNOTE_VERSION') === available))
     fail(`install: incorrect version pin with GitHub ${available ? 'available' : 'unavailable'}`)
+  await page.close()
+}
+
+for (const [name, answer, text, href] of [
+  ['available', { json: releasesFixture, headers: releaseHeaders }, 'dotnote-android-0.3.0.apk', apkRelease('0.3.0').assets[1].browser_download_url],
+  ['unavailable', { status: 503, headers: releaseHeaders }, 'Android beta releases', 'https://github.com/tapiaw38/dotnote/releases?q=android-v&expanded=true'],
+]) {
+  const page = await browser.newPage()
+  await page.route(releases, (route) => route.fulfill(answer))
+  const fetched = page.waitForResponse(releases)
+  await page.goto(`${base}docs/android`)
+  await fetched
+  const link = page.getByRole('link', { name: text, exact: true })
+  await link.waitFor()
+  if ((await link.getAttribute('href')) !== href) fail(`android: wrong download with GitHub ${name}`)
   await page.close()
 }
 

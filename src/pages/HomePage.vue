@@ -156,7 +156,7 @@ const view = ref(views[0].id)
       <table>
         <thead><tr><th scope="col">When you</th><th scope="col">Sent</th><th scope="col">To</th></tr></thead>
         <tbody>
-          <tr><td>Use Cloud Sync</td><td data-label="Sent">Encrypted notes and attachments, identifiers, sizes and dates</td><td data-label="To">Dotnote Cloud</td></tr>
+          <tr><td>Use Cloud Sync</td><td data-label="Sent">Encrypted notes and attachments, identifiers, sizes, dates and which files are unused</td><td data-label="To">Dotnote Cloud</td></tr>
           <tr><td>Sign in</td><td data-label="Sent">Account sign-in details</td><td data-label="To">Dotnote Cloud and Google</td></tr>
           <tr><td>Rewrite text with AI</td><td data-label="Sent">Your selection and instruction</td><td data-label="To">The provider you set up</td></tr>
           <tr><td>Turn on AI suggestions</td><td data-label="Sent">Text near the cursor, title and heading</td><td data-label="To">The provider you set up</td></tr>
